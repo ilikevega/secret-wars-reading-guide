@@ -2,7 +2,9 @@
 
 An interactive digital reading guide and progress tracker for Jonathan Hickman's complete Secret Wars saga — 258 issues across nine story arcs, from S.H.I.E.L.D. (2010) to Secret Wars (2015).
 
-**Live site:** https://walterdlee.github.io/secret-wars-reading-guide/
+**Live site (original):** https://walterdlee.github.io/secret-wars-reading-guide/
+
+> **About this fork:** made for **macOS and iOS with the Marvel Comics app installed**. Marvel Unlimited was replaced by the Marvel Comics app in November 2026. In this fork, every cover link opens the issue straight in that app, on an iPhone or iPad and on an Apple-silicon Mac. On a Mac without the app, links do nothing. Android and Windows still work, as described under "Comic links", but they aren't the target. The fork also adds 10 tie-ins the original guide left out. Changes are on the `marvel-comics-app-links` branch.
 
 ---
 
@@ -10,7 +12,7 @@ An interactive digital reading guide and progress tracker for Jonathan Hickman's
 
 This site lets you track your reading progress through Hickman's Marvel run issue by issue. Each issue includes cover art, a link to read it in the Marvel Comics app (formerly Marvel Unlimited), and release date metadata. Mark issues as you finish them, track your progress arc by arc, and work your way through all nine story arcs in the correct reading order.
 
-On iOS and Android, comic links open the issue directly in the Marvel Comics app if it's installed, and fall back to the issue's page on marvelcomicsapp.com if not.
+On iOS and Android, comic links open the issue directly in the Marvel Comics app if it's installed, and fall back to the issue's page on marvelcomicsapp.com if not. On a Mac, they open the issue in the Mac version of the app.
 
 Sign in with Google to sync your progress across devices — your reading state is saved to the cloud and merged automatically on any device you sign in to. Without an account, progress is stored locally in your browser as before.
 
