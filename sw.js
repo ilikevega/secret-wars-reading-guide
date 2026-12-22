@@ -1,10 +1,10 @@
 // Offline support for the reading guide.
 //
-// Online, nothing changes: every request goes to the network first, so updates show up
-// straight away, and a copy is kept. Offline, the kept copy is used, so the list, your
+// Online, every request goes to the network first and checks for a newer version, so updates
+// show up on the next load, and a copy is kept. Offline, the kept copy is used, so the list, your
 // progress and ticking issues keep working. Covers come from Marvel's servers and are not
 // stored here; offline you see only the covers your browser already has.
-const CACHE = 'secret-wars-guide-v1';
+const CACHE = 'secret-wars-guide-v2';
 const SHELL = [
   './', 'index.html', 'reading-list.html', 'hickman-reading-list.json', 'google-signin.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
@@ -25,8 +25,14 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  // 'no-cache' makes the browser check with the server every time instead of reusing its own
+  // copy for up to ten minutes (GitHub Pages' default), so a new version shows on the next load.
+  // A page-navigation request can't be re-issued with options, so it is fetched by address.
+  const fresh = request.mode === 'navigate'
+    ? fetch(request.url, { cache: 'no-cache' })
+    : fetch(request, { cache: 'no-cache' });
   event.respondWith(
-    fetch(request)
+    fresh
       .then(response => {
         if (response.ok) {
           const copy = response.clone();
