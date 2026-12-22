@@ -1347,7 +1347,7 @@
           "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #1",
           "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
           "url": "https://www.marvel.com/comics/issue/23555/astonishing_tales_mojoworld_digital_comic_2008_1",
-          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/6354eed7-3067-4774-b69a-32f55822a409.jpg?type=f540_810_jpg",
+          "cover": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/40/4bb5a47fa3556/portrait_incredible.jpg",
           "releaseDate": "2008-12-24",
           "optional": true,
           "note": "Hickman bonus"
@@ -1358,7 +1358,7 @@
           "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #2",
           "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
           "url": "https://www.marvel.com/comics/issue/23556/astonishing_tales_mojoworld_digital_comic_2008_2",
-          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/beb6ca12-40b9-4fff-90fc-3744969add18.jpg?type=f540_810_jpg",
+          "cover": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/b0/4bb567c2758af/portrait_incredible.jpg",
           "releaseDate": "2009-01-28",
           "optional": true,
           "note": "Hickman bonus"
@@ -1369,7 +1369,7 @@
           "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #3",
           "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
           "url": "https://www.marvel.com/comics/issue/23557/astonishing_tales_mojoworld_digital_comic_2008_3",
-          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/1d147048-96a9-47b0-b8f7-5b9ab24504a3.jpg?type=f540_810_jpg",
+          "cover": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/c0/4bb5201be5db9/portrait_incredible.jpg",
           "releaseDate": "2009-02-25",
           "optional": true,
           "note": "Hickman bonus"
@@ -1380,7 +1380,7 @@
           "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #4",
           "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
           "url": "https://www.marvel.com/comics/issue/23558/astonishing_tales_mojoworld_digital_comic_2008_4",
-          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/6c9a0ca4-63a1-4145-a83f-416fb6b1d622.jpg?type=f540_810_jpg",
+          "cover": "https://cdn.marvel.com/u/prod/marvel/i/mg/5/90/4bb4e8052213b/portrait_incredible.jpg",
           "releaseDate": "2009-03-25",
           "optional": true,
           "note": "Hickman bonus"
@@ -1391,7 +1391,7 @@
           "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #5",
           "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
           "url": "https://www.marvel.com/comics/issue/23559/astonishing_tales_mojoworld_digital_comic_2008_5",
-          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/fd018362-8295-4422-825d-91dad4623d3c.jpg?type=f540_810_jpg",
+          "cover": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/10/621e804eda354/portrait_incredible.jpg",
           "releaseDate": "2009-04-22",
           "optional": true,
           "note": "Hickman bonus"
@@ -1402,7 +1402,7 @@
           "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #6",
           "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
           "url": "https://www.marvel.com/comics/issue/23560/astonishing_tales_mojoworld_digital_comic_2008_6",
-          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/c4bdb6fa-a251-490e-91c7-56e63982153e.jpg?type=f540_810_jpg",
+          "cover": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/d0/4bb47be0b17f2/portrait_incredible.jpg",
           "releaseDate": "2009-05-27",
           "optional": true,
           "note": "Hickman bonus"
@@ -1518,12 +1518,12 @@
           "optional": false
         },
         {
-          "id": "mc-14228",
+          "id": "28594",
           "mcId": "14228",
           "title": "Shang-Chi: Master of Kung Fu (2009) #1",
           "series": "Shang-Chi: Master of Kung Fu (2009)",
-          "url": "https://www.marvelcomicsapp.com/issues/14228",
-          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1537/8a1bcfab-25f6-41f5-88da-517caa12256b.jpg?type=f540_810_jpg",
+          "url": "https://www.marvel.com/comics/issue/28594/shang-chi_master_of_kung_fu_2009_1",
+          "cover": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/d0/5a7b23f50ee1b/portrait_incredible.jpg",
           "releaseDate": "2009-09-30",
           "optional": true,
           "note": "Hickman story only"
@@ -1699,7 +1699,7 @@
           "title": "Infinity: Against the Tide Infinite Comic (2013) #1",
           "series": "Infinity: Against the Tide Infinite Comic (2013)",
           "url": "https://www.marvel.com/comics/issue/47849/infinity_against_the_tide_infinite_comic_2013_1",
-          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1546/68bf802d-ca84-45f0-8c04-3f7b4439c880.jpg?type=f540_810_jpg",
+          "cover": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/c0/55c253b4bab72/portrait_incredible.jpg",
           "releaseDate": "2013-08-14",
           "optional": true
         },
@@ -1739,7 +1739,7 @@
           "title": "Infinity: Against the Tide Infinite Comic (2013) #2",
           "series": "Infinity: Against the Tide Infinite Comic (2013)",
           "url": "https://www.marvel.com/comics/issue/47850/infinity_against_the_tide_infinite_comic_2013_2",
-          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1546/24b2e6fc-292f-4ac0-a77b-9f6c8f428a6c.jpg?type=f540_810_jpg",
+          "cover": "https://cdn.marvel.com/u/prod/marvel/i/mg/5/70/55c2561f210aa/portrait_incredible.jpg",
           "releaseDate": "2013-09-04",
           "optional": true
         },

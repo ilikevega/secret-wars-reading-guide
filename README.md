@@ -52,6 +52,8 @@ The v3 guide image lists 248 issues, all of which were already here (plus Fantas
 | Astonishing Tales: Mojoworld #1-6 (digital, 2008-09) | Hickman (art: Nick Pitarra) | Start of Avengers World: Cannonball and Sunspot before they join | Yes, Hickman bonus |
 | Shang-Chi: Master of Kung Fu (2009) #1 | Anthology; Hickman wrote one of its four stories | Before Avengers (2012) #6 | Yes, Hickman story only |
 
+Covers for added issues come from Marvel's own image server (`cdn.marvel.com`), like the rest of the list. The exception is FCBD 2013 (Infinity), which marvel.com does not list, so its cover comes from WEBTOON's image server (`pstatic.net`). Some ad blockers block that server: then that cover is blank, and in the same browser the Marvel Comics website shows no covers or comic pages either. Allowing `marvelcomicsapp.com` in the blocker fixes both.
+
 Deliberately left out: the 31 non-Hickman Infinity tie-ins in Marvel's "Infinity: The Complete Event" guide (Captain Marvel, Thunderbolts, Infinity: The Hunt and more), the Secret Wars Battleworld tie-ins (Hickman wrote none of them), and background events (Original Sin, AXIS).
 
 ## Reading order: series by series or interwoven?
