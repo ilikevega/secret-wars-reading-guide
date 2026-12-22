@@ -6,13 +6,17 @@
   <meta name="theme-color" content="#000000">
   <title>Jonathan Hickman's Secret Wars Saga — Complete Reading List</title>
   <style>
-    /* Native-style reading list (December 2026 redesign).
+    /* Native-style reading list with cards (December 2026 redesign).
        Phones: "Up next" home screen and one arc at a time; the arc title opens a menu of all arcs.
-       iPad and desktop (900px+): the arcs stay in a sidebar on the left. */
+       iPad and desktop (900px+): the arcs stay in a sidebar on the left.
+       Issue card: cover, series, issue number, release date, place in the arc, read checkbox, open in app.
+       Arc card: next covers, name, years, issues left, progress. */
     :root {
       --bg: #000;
       --raise: #1c1c1e;
       --raise2: #2c2c2e;
+      --card: linear-gradient(180deg, #202023, #18181a);
+      --hair: rgba(255, 255, 255, 0.07);
       --menu: rgba(40, 40, 44, 0.96);
       --text: #fff;
       --dim: #98989f;
@@ -37,7 +41,7 @@
     /* ---------- layout ---------- */
     #sidebar { display: none; }
     #main { min-height: 100vh; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
-    .content { max-width: 720px; }
+    .content { max-width: 1120px; }
 
     /* ---------- top bar ---------- */
     .topbar {
@@ -46,7 +50,7 @@
       background: rgba(0, 0, 0, 0.86); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .navbtn { min-width: 44px; height: 44px; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; color: var(--c); font-size: 17px; text-decoration: none; }
+    .navbtn { min-width: 44px; height: 44px; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; color: var(--ink); font-size: 17px; text-decoration: none; }
     .navbtn.plain { color: var(--text); font-weight: 600; }
     #account { display: flex; align-items: center; gap: 6px; }
     .iconbtn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; color: var(--text); }
@@ -55,69 +59,120 @@
     /* ---------- titles ---------- */
     .large { font-weight: 700; font-size: 34px; letter-spacing: -0.01em; line-height: 1.12; margin: 4px 16px 2px; }
     .titlebtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; }
-    .titlebtn svg { color: var(--c); margin-top: 4px; flex: none; transition: transform 0.15s; }
+    .titlebtn svg { color: var(--ink); margin-top: 4px; flex: none; transition: transform 0.15s; }
     .titlebtn[aria-expanded="true"] svg { transform: rotate(180deg); }
-    .sub { color: var(--dim); margin: 0 16px 14px; font-size: 15px; }
-    .sectionlabel { color: var(--dim); font-size: 13px; margin: 26px 32px 7px; }
+    .sub { color: var(--dim); margin: 0 16px 10px; font-size: 15px; }
+    .sectionlabel { color: var(--dim); font-size: 13px; margin: 28px 20px 8px; }
+    .arcbar { margin: 0 16px 14px; max-width: 420px; }
 
-    /* ---------- grouped list ---------- */
-    .group { background: var(--raise); margin: 0 16px; border-radius: 12px; overflow: hidden; }
-    .row { display: grid; grid-template-columns: 30px 34px 1fr 44px; gap: 12px; align-items: center; min-height: 64px; padding: 6px 4px 6px 14px; position: relative; }
-    .row + .row::before, .arcrow + .arcrow::before { content: ""; position: absolute; top: 0; left: 56px; right: 0; height: 1px; background: var(--sep); }
-    .thumb { width: 34px; height: 51px; object-fit: cover; border-radius: 3px; background: var(--raise2); }
-    .row .t { font-weight: 500; }
-    .row .d { color: var(--dim); font-size: 15px; }
-    .tag { color: var(--dim); }
-    .read .t { color: var(--dim); }
+    /* ---------- shared card parts ---------- */
+    /* --ink is the arc colour lightened enough to read as text or an icon on a dark card. */
+    #main, .icard, .acard, .hero { --ink: color-mix(in srgb, var(--c) 68%, #fff); }
+    .accent { width: 28px; height: 3px; border-radius: 2px; background: var(--c); margin: 2px 0 8px; }
+    .meta { display: flex; align-items: center; gap: 6px; color: var(--dim); font-size: 14px; margin-top: 6px; }
+    .meta svg { flex: none; }
+    .pbar { height: 4px; border-radius: 2px; background: #2e2e31; overflow: hidden; }
+    .pbar i { display: block; height: 100%; width: var(--p, 0%); border-radius: 2px; background: #6b6b70; }
+    .pos { color: var(--dim); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pos b { color: var(--text); font-weight: 600; }
+    .ribbons { position: absolute; top: 12px; right: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; }
+    .ribbon { height: 24px; padding: 0 10px 0 17px; display: flex; align-items: center; font-size: 12px; font-weight: 700;
+              clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); background: var(--c); color: var(--on-c); }
+    .ribbon.quiet { background: #3a3a3c; color: #e5e5ea; }
 
-    .chk { width: 30px; height: 44px; display: grid; place-items: center; position: relative; flex: none; }
-    .chk::before { content: ""; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #5a5a5e; }
-    .chk svg { position: absolute; display: none; color: var(--on-c); }
-    .read .chk::before { background: var(--c); border-color: var(--c); }
-    .read .chk svg { display: block; }
-    .open { width: 44px; height: 44px; display: grid; place-items: center; color: var(--c); border-radius: 10px; }
+    /* ---------- issue cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; margin: 0 16px; }
+    .icard { position: relative; background: var(--card); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; display: flex; flex-direction: column; }
+    .icard .top { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding: 14px 14px 12px; text-decoration: none; flex: 1; }
+    .icard .cv { width: 76px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; background: var(--raise2); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); }
+    .icard .series { font-size: 16px; font-weight: 600; line-height: 1.2; }
+    .icard.opt .series, .icard.is-next .series { padding-right: 70px; }
+    .icard .yr { color: var(--dim); font-weight: 400; }
+    .icard .num { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .icard .num small { font-size: 0.6em; font-weight: 600; color: var(--dim); margin-right: 1px; }
+    .icard .note { color: var(--dim); font-size: 13px; margin-top: 3px; }
+    .icard .ribbon.next { display: none; }
+    .icard.is-next .ribbon.next { display: flex; }
+    .icard .bottom { display: grid; grid-template-columns: auto 1fr auto 44px; align-items: center; gap: 10px; border-top: 1px solid var(--hair); padding: 2px 4px 2px 8px; min-height: 48px; }
+    .markbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; font-size: 15px; color: var(--dim); min-width: 104px; }
+    .box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #5a5a5e; display: grid; place-items: center; flex: none; }
+    .box svg { display: none; color: var(--on-c); }
+    .read .box { background: var(--c); border-color: var(--c); }
+    .read .box svg { display: block; }
+    .read .markbtn { color: var(--text); }
+    .read .pbar i { background: var(--c); }
+    .icard.read .cv { filter: saturate(0.35) brightness(0.6); }
+    .icard.read .series, .icard.read .num { color: #8e8e93; }
+    .icard.read .accent { opacity: 0.45; }
+    .open { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); border-radius: 10px; }
 
-    /* ---------- arc rows (Up next screen, menu, sidebar) ---------- */
-    .ring { --p: 0; width: 24px; height: 24px; border-radius: 50%; flex: none;
-            background: conic-gradient(var(--rc) calc(var(--p) * 1%), #48484a 0); display: grid; place-items: center; }
-    .ring::after { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--ringbg, var(--raise)); }
-    .n { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 15px; }
-    .arcrow { display: grid; grid-template-columns: 30px 1fr auto 12px; gap: 12px; align-items: center; min-height: 54px; padding: 0 14px; width: 100%; position: relative; text-decoration: none; }
-    .chev { color: #5a5a5e; }
+    /* ---------- arc cards ---------- */
+    .arcgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; margin: 0 16px; }
+    .acard { position: relative; display: block; background: var(--card); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; text-decoration: none; }
+    .acard .head { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; padding: 14px 14px 12px; }
+    .acard .name { font-size: 19px; font-weight: 700; line-height: 1.15; }
+    .acard.tagged .name { padding-right: 70px; }
+    .stack { display: flex; height: 66px; }
+    .stack img { width: 44px; height: 66px; object-fit: cover; border-radius: 5px; background: var(--raise2); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55); }
+    .stack img + img { margin-left: -24px; }
+    .stack img:nth-child(1) { z-index: 3; }
+    .stack img:nth-child(2) { z-index: 2; filter: brightness(0.75); }
+    .stack img:nth-child(3) { z-index: 1; filter: brightness(0.5); }
+    .acard .bottom { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; border-top: 1px solid var(--hair); padding: 0 14px; min-height: 46px; }
+    .acard .left { display: inline-flex; align-items: center; gap: 7px; color: var(--dim); font-size: 14px; min-width: 76px; }
+    .acard .left b { color: var(--text); font-weight: 600; }
+    .acard .left svg { color: var(--ink); }
+    .acard .pbar i { background: var(--c); }
 
-    /* ---------- Up next card ---------- */
-    .card { background: var(--raise); margin: 0 16px; border-radius: 14px; padding: 16px; }
-    .feature { display: grid; grid-template-columns: 112px 1fr; gap: 14px; }
-    .feature img { width: 112px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; background: var(--raise2); }
-    .feature .arcname { color: var(--c); font-size: 15px; font-weight: 600; }
-    .feature h2 { font-size: 22px; font-weight: 700; margin: 2px 0 4px; line-height: 1.15; }
-    .feature .pos { color: var(--dim); font-size: 15px; }
-    .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    .btn { height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 16px; text-decoration: none; text-align: center; padding: 0 10px; }
-    .btn.primary { background: var(--c); color: var(--on-c); }
-    .btn.tinted { background: color-mix(in srgb, var(--c) 22%, var(--raise2)); color: color-mix(in srgb, var(--c) 55%, #fff); }
-    .done-note { color: var(--dim); margin: 0; }
+    /* ---------- Up next: one card lit by its own cover ---------- */
+    .hero { position: relative; isolation: isolate; margin: 0 16px; max-width: 620px; border-radius: 22px; overflow: hidden; padding: 18px; background: #131315; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+    .hero .glow { position: absolute; z-index: -2; inset: -30%; width: 160%; height: 160%; object-fit: cover; filter: blur(42px) saturate(1.6); opacity: 0.6; }
+    .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(12, 12, 14, 0.3), rgba(12, 12, 14, 0.86) 72%); }
+    .hero .feature { display: grid; grid-template-columns: 124px 1fr; gap: 16px; text-decoration: none; }
+    .hero .feature img { width: 124px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--raise2); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6); }
+    .hero .arcname { color: var(--ink); font-size: 15px; font-weight: 600; }
+    .hero .series { font-size: 21px; font-weight: 700; line-height: 1.15; margin-top: 2px; }
+    .hero .num { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .hero .num small { font-size: 0.55em; font-weight: 700; color: rgba(255, 255, 255, 0.6); margin-right: 2px; }
+    .hero .meta { color: rgba(255, 255, 255, 0.72); }
+    .hero .place { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 16px; }
+    .hero .place .pbar { background: rgba(255, 255, 255, 0.16); }
+    .hero .place .pbar i { background: var(--c); }
+    .hero .place .pos { color: rgba(255, 255, 255, 0.72); }
+    .acts { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    @media (min-width: 460px) { .acts { grid-template-columns: 1.5fr 1fr; } }
+    .btn { height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 600; font-size: 16px; text-decoration: none; text-align: center; padding: 0 10px; }
+    .btn.primary { background: #fff; color: #000; }
+    .btn.tinted { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .btn:active, .open:active, .markbtn:active { opacity: 0.6; }
+    .done-note { margin: 0; }
 
     /* ---------- arc screen toolbar ---------- */
     .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 16px 12px; }
     .seg { display: inline-flex; background: var(--raise); border-radius: 9px; padding: 2px; }
     .seg button { height: 32px; padding: 0 14px; border-radius: 7px; color: var(--dim); font-size: 15px; font-weight: 600; }
     .seg button[aria-pressed="true"] { background: #48484a; color: #fff; }
-    .textbtn { min-height: 44px; display: inline-flex; align-items: center; color: var(--c); font-size: 16px; font-weight: 500; }
+    .textbtn { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: none; }
 
     /* ---------- cover view ---------- */
     .covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 12px; margin: 0 16px; }
     .cover { position: relative; }
-    .cover a { display: block; border-radius: 6px; overflow: hidden; }
+    .cover a { display: block; border-radius: 8px; overflow: hidden; }
     .cover img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--raise2); }
-    .cover.read img { opacity: 0.4; }
-    .cover .chk { position: absolute; top: 0; left: 0; width: 44px; height: 44px; }
-    .cover .chk::before { background: rgba(0, 0, 0, 0.55); border-color: rgba(255, 255, 255, 0.85); }
-    .cover.read .chk::before { background: var(--c); border-color: var(--c); }
+    .cover.read img { filter: saturate(0.35) brightness(0.55); }
+    .cover .chk { position: absolute; top: 0; left: 0; width: 44px; height: 44px; display: grid; place-items: center; }
+    .cover .box { background: rgba(0, 0, 0, 0.55); border-color: rgba(255, 255, 255, 0.85); }
+    .cover.read .box { background: var(--c); border-color: var(--c); }
     .cover .t { font-size: 14px; font-weight: 500; margin-top: 6px; line-height: 1.2; }
     .cover .d { font-size: 13px; color: var(--dim); }
 
-    .more { color: var(--dim); font-size: 15px; margin: 14px 16px; }
+    .more { margin: 14px 16px; }
+
+    /* ---------- sidebar rings ---------- */
+    .ring { --p: 0; width: 24px; height: 24px; border-radius: 50%; flex: none;
+            background: conic-gradient(var(--rc) calc(var(--p) * 1%), #48484a 0); display: grid; place-items: center; }
+    .ring::after { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--ringbg, var(--raise)); }
+    .n { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 15px; }
 
     /* ---------- pull-down menu (arcs, account) ---------- */
     .scrim { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.25); }
@@ -169,6 +224,16 @@
       .titlebtn { cursor: default; }
       #main { padding-top: 8px; }
       .covers { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    }
+
+    /* Motion only answers an action: the card you just ticked, and the next issue arriving. */
+    @media (prefers-reduced-motion: no-preference) {
+      .icard .cv, .cover img { transition: filter 0.25s; }
+      .pbar i { transition: background-color 0.25s; }
+      .just .box { animation: tick 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
+      .hero.enter { animation: arrive 0.32s ease-out; }
+      @keyframes tick { from { transform: scale(0.6); } }
+      @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
     }
     @media (prefers-reduced-motion: reduce) { .titlebtn svg { transition: none; } }
   </style>
@@ -269,6 +334,7 @@ function comicLink(issue) {
 }
 
 // ---------- helpers ----------
+const $ = sel => document.querySelector(sel);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const shortTitle = t => t.replace(/\s*\(\d{4}(?:\s*[-–]\s*(?:\d{4}|present))?\)\s*/i, ' ').replace(/\s+/g, ' ').trim();
 const fmtDate = d => {
@@ -276,6 +342,24 @@ const fmtDate = d => {
   const [y, m, day] = d.split('-').map(Number);
   return new Date(y, m - 1, day).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 };
+// "Fantastic Four (1998) #605.1" -> series name, volume year, issue number.
+function parts(issue) {
+  const m = issue.title.match(/^(.*?)\s*\((\d{4})\)\s*#(\S+)$/);
+  if (m) return { name: m[1], year: m[2], num: m[3] };
+  const f = issue.title.match(/^(.*?)\s*#(\S+)$/);
+  return f ? { name: f[1], year: '', num: f[2] } : { name: issue.title, year: '', num: '' };
+}
+// Series that appear in one arc under two volume years (S.H.I.E.L.D. 2010 and 2011) show the year.
+function ambiguousSeries(arc) {
+  const yearsBy = {};
+  arc.issues.forEach(is => { const p = parts(is); (yearsBy[p.name] ??= new Set()).add(p.year); });
+  return new Set(Object.keys(yearsBy).filter(n => yearsBy[n].size > 1));
+}
+function years(arc) {
+  const ys = arc.issues.map(i => (i.releaseDate || '').slice(0, 4)).filter(Boolean).sort();
+  if (!ys.length) return '';
+  return ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`;
+}
 // Black or white text on an arc color, whichever has more contrast (WCAG relative luminance).
 function onColor(hex) {
   const n = parseInt(hex.slice(1), 16);
@@ -290,10 +374,12 @@ const ICON = {
   tick: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
   back: '<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>',
-  chev: '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>',
   next: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',
+  cal: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  book: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
 };
 const ring = (a, i) => `<span class="ring" style="--rc:${ARC_COLORS[i]};--p:${a.issues.length ? arcRead(a) / a.issues.length * 100 : 0}"></span>`;
+const cover = (is, cls = '') => `<img ${cls ? `class="${cls}" ` : ''}src="${esc(is.cover)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
 function setArcColor(i) {
   const c = i == null ? '#8e8e93' : ARC_COLORS[i];
   document.documentElement.style.setProperty('--c', c);
@@ -307,7 +393,6 @@ function route() {
   return i != null && DATA.arcs[i] ? { view: 'arc', arc: i } : { view: 'next' };
 }
 
-// ---------- rendering ----------
 function nextUnread() {
   for (let i = 0; i < DATA.arcs.length; i++) {
     const a = DATA.arcs[i];
@@ -316,82 +401,139 @@ function nextUnread() {
   return null;
 }
 
-function issueMeta(issue) {
-  const bits = [fmtDate(issue.releaseDate)];
-  if (issue.optional) bits.push('optional');
-  if (issue.note) bits.push(issue.note);
-  return bits.filter(Boolean).join(', ');
-}
-
 function linkAttrs(issue) {
   const l = comicLink(issue);
   // Phones and Macs open the app link in the same tab; web pages open in a new tab.
   return `href="${esc(l.href)}"${l.app ? '' : ' target="_blank"'} rel="noopener"`;
 }
 
-function renderNext() {
-  setArcColor(null);
-  document.getElementById('nav-left').innerHTML =
-    `<a class="navbtn plain hide-wide" href="index.html">Secret Wars Saga</a>`;
-  const nx = nextUnread();
-  let card;
-  if (nx) {
-    const a = DATA.arcs[nx.i], is = nx.issue, c = ARC_COLORS[nx.i];
-    card = `<div class="card" style="--c:${c};--on-c:${onColor(c)}">
-      <div class="feature">
-        <a ${linkAttrs(is)} aria-label="Open ${esc(shortTitle(is.title))} in Marvel Comics"><img src="${esc(is.cover)}" alt="" onerror="this.style.visibility='hidden'"></a>
-        <div><div class="arcname">${esc(a.name)}</div>
-          <h2>${esc(shortTitle(is.title))}</h2>
-          <div class="pos">${nx.k + 1} of ${a.issues.length} in this arc<br>${esc(issueMeta(is))}</div></div>
+// ---------- cards ----------
+function issueCard(is, k, total, showYear) {
+  const p = parts(is), label = esc(shortTitle(is.title));
+  return `<article class="icard${is.optional ? ' opt' : ''}" data-id="${esc(is.id)}">
+    <div class="ribbons"><span class="ribbon next">Up next</span>${is.optional ? '<span class="ribbon quiet">Optional</span>' : ''}</div>
+    <a class="top" ${linkAttrs(is)} aria-label="Open ${label} in Marvel Comics">
+      ${cover(is, 'cv')}
+      <div>
+        <div class="accent"></div>
+        <div class="series">${esc(p.name)}${showYear.has(p.name) && p.year ? ` <span class="yr">${p.year}</span>` : ''}</div>
+        ${p.num ? `<div class="num"><small>#</small>${esc(p.num)}</div>` : ''}
+        <div class="meta">${ICON.cal}<span>${esc(fmtDate(is.releaseDate))}</span></div>
+        ${is.note ? `<div class="note">${esc(is.note)}</div>` : ''}
       </div>
+    </a>
+    <div class="bottom">
+      <button class="markbtn" data-action="toggle" data-id="${esc(is.id)}" aria-pressed="false" aria-label="Read: ${label}">
+        <span class="box">${ICON.tick}</span><span class="marklabel">Mark read</span></button>
+      <div class="pbar" style="--p:${(k + 1) / total * 100}%" role="img" aria-label="Issue ${k + 1} of ${total} in this arc"><i></i></div>
+      <span class="pos" aria-hidden="true"><b>${k + 1}</b>/${total}</span>
+      <a class="open" ${linkAttrs(is)} tabindex="-1" aria-hidden="true">${ICON.open}</a>
+    </div></article>`;
+}
+
+function arcCard(a, i, readingArc) {
+  const done = arcRead(a), n = a.issues.length, c = ARC_COLORS[i];
+  const unread = a.issues.filter(is => !state[is.id]);
+  const stack = (unread.length ? unread : a.issues.slice(-3)).slice(0, 3);
+  const status = done === n ? '<span class="ribbon quiet">Complete</span>' : i === readingArc ? '<span class="ribbon">Reading</span>' : '';
+  return `<a class="acard${status ? ' tagged' : ''}" href="#arc-${i + 1}" style="--c:${c};--on-c:${onColor(c)}" aria-label="${esc(a.name)}: ${done} of ${n} read">
+    <div class="ribbons">${status}</div>
+    <div class="head">
+      <div class="stack">${stack.map(is => cover(is)).join('')}</div>
+      <div><div class="accent"></div><div class="name">${esc(a.name)}</div>
+        <div class="meta">${ICON.cal}<span>${years(a)}</span></div></div>
+    </div>
+    <div class="bottom">
+      <span class="left">${ICON.book}<span><b>${n - done}</b> left</span></span>
+      <div class="pbar" style="--p:${done / n * 100}%"><i></i></div>
+      <span class="pos"><b>${done}/${n}</b> read</span>
+    </div></a>`;
+}
+
+// ---------- screens ----------
+function renderNext(animate) {
+  setArcColor(null);
+  $('#nav-left').innerHTML = `<a class="navbtn plain hide-wide" href="index.html">Secret Wars Saga</a>`;
+  const nx = nextUnread();
+  let hero;
+  if (nx) {
+    const a = DATA.arcs[nx.i], is = nx.issue, c = ARC_COLORS[nx.i], p = parts(is), label = esc(shortTitle(is.title));
+    hero = `<section class="hero${animate ? ' enter' : ''}" style="--c:${c};--on-c:${onColor(c)}">
+      ${cover(is, 'glow')}
+      <a class="feature" ${linkAttrs(is)} aria-label="Open ${label} in Marvel Comics">
+        ${cover(is)}
+        <div><div class="accent"></div>${a.name === p.name ? '' : `<div class="arcname">${esc(a.name)}</div>`}
+          <div class="series">${esc(p.name)}</div>
+          ${p.num ? `<div class="num"><small>#</small>${esc(p.num)}</div>` : ''}
+          <div class="meta">${ICON.cal}<span>${esc(fmtDate(is.releaseDate))}</span></div></div>
+      </a>
+      <div class="place"><div class="pbar" style="--p:${(nx.k + 1) / a.issues.length * 100}%"><i></i></div>
+        <span class="pos"><b>${nx.k + 1}</b>/${a.issues.length} in this arc</span></div>
       <div class="acts">
-        <a class="btn primary" ${linkAttrs(is)}>${ICON.open} Read</a>
+        <a class="btn primary" ${linkAttrs(is)}>${ICON.open} Read in Marvel Comics</a>
         <button class="btn tinted" data-action="toggle" data-id="${esc(is.id)}">${ICON.tick} Mark read</button>
-      </div></div>`;
+      </div></section>`;
   } else {
-    card = `<div class="card"><p class="done-note">You've read all ${TOTAL} issues. Everything lives.</p></div>`;
+    hero = `<section class="hero"><p class="done-note">You've read all ${TOTAL} issues. Everything lives.</p></section>`;
   }
-  document.getElementById('view').innerHTML = `
+  $('#view').innerHTML = `
     <h1 class="large">Up next</h1>
     <p class="sub">${totalRead()} of ${TOTAL} read</p>
-    ${card}
-    <p class="sectionlabel hide-wide">Arcs</p>
-    <div class="group hide-wide">${DATA.arcs.map((a, i) => `<a class="arcrow" href="#arc-${i + 1}">${ring(a, i)}
-      <span>${esc(a.name)}</span><span class="n">${arcRead(a)} / ${a.issues.length}</span><span class="chev">${ICON.chev}</span></a>`).join('')}</div>`;
+    ${hero}
+    <p class="sectionlabel">Arcs</p>
+    <div class="arcgrid">${DATA.arcs.map((a, i) => arcCard(a, i, nx?.i)).join('')}</div>`;
 }
 
 function renderArc(i) {
   const a = DATA.arcs[i];
   setArcColor(i);
-  const view = localStorage.getItem(VIEW_KEY) === 'covers' ? 'covers' : 'list';
-  const done = arcRead(a), all = done === a.issues.length;
-  document.getElementById('nav-left').innerHTML =
-    `<a class="navbtn back" href="#next">${ICON.back} Up next</a>`;
-  const rows = a.issues.map(is => `<div class="row ${state[is.id] ? 'read' : ''}">
-      <button class="chk" data-action="toggle" data-id="${esc(is.id)}" aria-pressed="${!!state[is.id]}" aria-label="Read: ${esc(shortTitle(is.title))}">${ICON.tick}</button>
-      <img class="thumb" src="${esc(is.cover)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-      <div><div class="t">${esc(shortTitle(is.title))}</div><div class="d">${esc(issueMeta(is))}</div></div>
-      <a class="open" ${linkAttrs(is)} aria-label="Open ${esc(shortTitle(is.title))} in Marvel Comics">${ICON.open}</a></div>`).join('');
-  const covers = a.issues.map(is => `<div class="cover ${state[is.id] ? 'read' : ''}">
-      <a ${linkAttrs(is)} aria-label="Open ${esc(shortTitle(is.title))} in Marvel Comics"><img src="${esc(is.cover)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></a>
-      <button class="chk" data-action="toggle" data-id="${esc(is.id)}" aria-pressed="${!!state[is.id]}" aria-label="Read: ${esc(shortTitle(is.title))}">${ICON.tick}</button>
-      <div class="t">${esc(shortTitle(is.title))}</div><div class="d">${esc(issueMeta(is))}</div></div>`).join('');
-  document.getElementById('view').innerHTML = `
+  const view = localStorage.getItem(VIEW_KEY) === 'covers' ? 'covers' : 'cards';
+  const showYear = ambiguousSeries(a);
+  $('#nav-left').innerHTML = `<a class="navbtn back" href="#next">${ICON.back} Up next</a>`;
+  const cards = a.issues.map((is, k) => issueCard(is, k, a.issues.length, showYear)).join('');
+  const covers = a.issues.map(is => `<div class="cover" data-id="${esc(is.id)}">
+      <a ${linkAttrs(is)} aria-label="Open ${esc(shortTitle(is.title))} in Marvel Comics">${cover(is)}</a>
+      <button class="chk" data-action="toggle" data-id="${esc(is.id)}" aria-pressed="false" aria-label="Read: ${esc(shortTitle(is.title))}"><span class="box">${ICON.tick}</span></button>
+      <div class="t">${esc(shortTitle(is.title))}</div><div class="d">${esc(fmtDate(is.releaseDate))}</div></div>`).join('');
+  $('#view').innerHTML = `
     <h1 class="large"><button class="titlebtn" data-action="arcmenu" aria-haspopup="menu" aria-expanded="false">${esc(a.name)}${ICON.down}</button></h1>
-    <p class="sub">${done} of ${a.issues.length} read</p>
+    <p class="sub" id="arc-sub"></p>
+    <div class="pbar arcbar" id="arc-bar" style="height:6px;border-radius:3px"><i style="background:var(--c)"></i></div>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Show as">
-        <button data-action="view" data-view="list" aria-pressed="${view === 'list'}">List</button>
+        <button data-action="view" data-view="cards" aria-pressed="${view === 'cards'}">Cards</button>
         <button data-action="view" data-view="covers" aria-pressed="${view === 'covers'}">Covers</button>
       </div>
-      <button class="textbtn" data-action="markarc" data-arc="${i}" data-read="${!all}">${all ? 'Mark all unread' : 'Mark all read'}</button>
+      <button class="textbtn" id="markall" data-action="markarc" data-arc="${i}"></button>
     </div>
-    ${view === 'list' ? `<div class="group">${rows}</div>` : `<div class="covers">${covers}</div>`}
+    ${view === 'cards' ? `<div class="cards">${cards}</div>` : `<div class="covers">${covers}</div>`}
     ${i + 1 < DATA.arcs.length ? `<p class="more"><a class="textbtn" href="#arc-${i + 2}">Next arc: ${esc(DATA.arcs[i + 1].name)}</a></p>` : ''}`;
+  syncArc(i);
+}
+
+// Applies read state to an arc screen that is already on the page, without rebuilding it
+// (so ticking an issue doesn't reload covers or move the page).
+function syncArc(i, justId) {
+  const a = DATA.arcs[i], done = arcRead(a), all = done === a.issues.length;
+  const nextId = String(nextUnread()?.issue.id ?? '');
+  document.querySelectorAll('#view [data-id].icard, #view [data-id].cover').forEach(el => {
+    const id = el.dataset.id, r = !!state[id];
+    el.classList.toggle('read', r);
+    el.classList.toggle('is-next', id === nextId);
+    el.classList.toggle('just', justId != null && id === String(justId));
+    el.querySelector('[data-action="toggle"]').setAttribute('aria-pressed', r);
+    const label = el.querySelector('.marklabel');
+    if (label) label.textContent = r ? 'Read' : 'Mark read';
+  });
+  $('#arc-sub').textContent = `${done} of ${a.issues.length} read`;
+  $('#arc-bar').style.setProperty('--p', `${done / a.issues.length * 100}%`);
+  const mark = $('#markall');
+  mark.textContent = all ? 'Mark all unread' : 'Mark all read';
+  mark.dataset.read = String(!all);
 }
 
 function renderSidebar(r) {
-  document.getElementById('side-items').innerHTML = `
+  $('#side-items').innerHTML = `
     <a class="navitem" href="#next" ${r.view === 'next' ? 'aria-current="page"' : ''}>${ICON.next}<span>Up next</span><span></span></a>
     <p class="label">Arcs</p>
     ${DATA.arcs.map((a, i) => `<a class="navitem" href="#arc-${i + 1}" style="--rc:${ARC_COLORS[i]}" ${r.view === 'arc' && r.arc === i ? 'aria-current="page"' : ''}>
@@ -404,12 +546,12 @@ function updateCounts() {
   document.querySelectorAll('.totalcount').forEach(el => el.textContent = TOTAL);
 }
 
-function render({ keepScroll = false } = {}) {
+function render({ keepScroll = false, animate = false } = {}) {
   if (!DATA) return;
   const y = window.scrollY;
   const r = route();
   closeOverlay();
-  r.view === 'arc' ? renderArc(r.arc) : renderNext();
+  r.view === 'arc' ? renderArc(r.arc) : renderNext(animate);
   renderSidebar(r);
   updateCounts();
   document.title = (r.view === 'arc' ? DATA.arcs[r.arc].name : 'Up next') + ' — Secret Wars Saga reading list';
@@ -469,7 +611,14 @@ function setRead(ids, value) {
   ids.forEach(id => { if (value) state[id] = true; else delete state[id]; });
   save();
   const finished = value && totalRead() === TOTAL;
-  render({ keepScroll: true });
+  const r = route();
+  if (r.view === 'arc') {
+    syncArc(r.arc, ids.length === 1 && value ? ids[0] : null);
+    renderSidebar(r);
+    updateCounts();
+  } else {
+    render({ keepScroll: true, animate: true });
+  }
   if (finished) setTimeout(showFinale, 400);
 }
 
