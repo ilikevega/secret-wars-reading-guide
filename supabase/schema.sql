@@ -11,6 +11,12 @@ create table if not exists public.progress (
   updated_at timestamptz not null default now()
 );
 
+-- Let signed-in users reach the table through the Data API. New projects can be created with
+-- "Grant API access to new tables automatically" turned off, so grant it explicitly.
+-- Signed-out visitors (anon) get nothing.
+grant select, insert, update on public.progress to authenticated;
+revoke all on public.progress from anon;
+
 -- Row level security: each user can only see and change their own row.
 alter table public.progress enable row level security;
 
