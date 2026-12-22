@@ -6,7 +6,7 @@ An interactive digital reading guide and progress tracker for Jonathan Hickman's
 
 **Original site:** https://walterdlee.github.io/secret-wars-reading-guide/
 
-> **About this fork:** made for **macOS and iOS with the Marvel Comics app installed**. Marvel Unlimited was replaced by the Marvel Comics app in November 2026. In this fork, every cover link opens the issue straight in that app, on an iPhone or iPad and on an Apple-silicon Mac. On a Mac without the app, links do nothing. Android and Windows still work, as described under "Comic links", but they aren't the target. The fork also adds 10 tie-ins the original guide left out. Google sign-in isn't set up on the fork (it needs its own Supabase project), so the sign-in buttons are hidden and progress is saved in each browser.
+> **About this fork:** made for **macOS and iOS with the Marvel Comics app installed**. Marvel Unlimited was replaced by the Marvel Comics app in November 2026. In this fork, every cover link opens the issue straight in that app, on an iPhone or iPad and on an Apple-silicon Mac. On a Mac without the app, links do nothing. Android and Windows still work, as described under "Comic links", but they aren't the target. The fork also adds 10 tie-ins the original guide left out. Google sign-in needs the fork's own Supabase project (see "Setting up sign-in"). Until it's set up, sign-in is hidden and progress is saved in each browser.
 
 ---
 
@@ -45,6 +45,26 @@ Where these formats come from. Marvel does not document them; they are read from
 - The `af_web_dp`, `af_ios_url` and `af_android_url` parameters are AppsFlyer's standard OneLink parameters: if the app is not installed, the link goes to the web page.
 
 If the app ever changes these formats, only `comicLink()` in `reading-list.html` needs editing.
+
+## Setting up sign-in (progress sync)
+
+Sign-in uses Supabase with Google accounts. Until it is set up, sign-in is hidden and progress stays in each browser. One-time setup, all free tier:
+
+1. **Supabase project.** Create one at [supabase.com/dashboard](https://supabase.com/dashboard). In **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql): it creates the `progress` table, which each user can only read and write for themselves.
+2. **Google OAuth client.** In [Google Cloud](https://console.cloud.google.com/auth/clients/create), create an OAuth client of type **Web application**:
+   - Authorized JavaScript origins: `https://ilikevega.github.io`
+   - Authorized redirect URIs: the callback URL shown on Supabase's Google provider page (`https://<project-ref>.supabase.co/auth/v1/callback`)
+   - Under **Audience**, add your own Google account as a test user, or publish the app.
+3. **Connect them in Supabase.** In **Authentication > Sign In / Providers > Google**, paste the client ID and client secret and enable it. Then in **Authentication > URL Configuration**:
+   - Site URL: `https://ilikevega.github.io/secret-wars-reading-guide/`
+   - Redirect URLs: `https://ilikevega.github.io/secret-wars-reading-guide/**`
+4. **Give the site its keys.** Add two repository secrets, from the dashboard's **Connect** dialog or **Settings > API Keys**:
+   - `SUPABASE_URL`: `https://<project-ref>.supabase.co`
+   - `SUPABASE_KEY`: the **publishable** key (`sb_publishable_...`), which is meant to be public in browser code. Never use the secret key here.
+
+   Then redeploy (re-run the last "Deploy to GitHub Pages" run, or push to `main`). The deploy step writes both values into the pages.
+
+Sources: Supabase's [Sign in with Google](https://supabase.com/docs/guides/auth/social-login/auth-google), [API keys](https://supabase.com/docs/guides/api/api-keys) and [Redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls) docs.
 
 ## Tie-ins added (December 2026)
 
