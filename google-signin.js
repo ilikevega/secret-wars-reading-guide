@@ -60,7 +60,9 @@ const GOOGLE_CLIENT_ID = '121487408290-sdlhnt6ab7rfjee0scerl6ca9qk9og0a.apps.goo
       ux_mode: 'popup',
       auto_select: false,
       itp_support: true,
-      use_fedcm_for_button: true,
+      // Plain popup rather than the browser's FedCM dialog: FedCM failed silently in a
+      // browser not signed in to Google, and Safari doesn't support it.
+      use_fedcm_for_button: false,
     });
     for (const [id, size] of BUTTONS) {
       const original = document.getElementById(id);
