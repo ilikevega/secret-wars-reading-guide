@@ -15,8 +15,8 @@
   <title>Jonathan Hickman's Secret Wars Saga — Complete Reading List</title>
   <style>
     /* Native-style reading list with cards.
-       Phones: "Up next" home screen and one arc at a time; the arc title opens a menu of all arcs.
-       iPad and desktop (900px+): the arcs stay in a sidebar on the left.
+       "Up next" home screen and one arc at a time; the arc title opens a menu of all arcs.
+       Wider screens show more cards per row.
        Follows the device's light or dark setting. */
     :root {
       color-scheme: dark;
@@ -34,7 +34,6 @@
       --dock: rgba(44, 44, 48, 0.84); --dock-edge: rgba(255, 255, 255, 0.1);
       --ink-with: #fff; --ink-amt: 68%;
       --c: #7d93b2; --on-c: #000;
-      --sidebar: 300px;
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -70,9 +69,7 @@
     html, .icard, .acard, .dock { --ink: color-mix(in srgb, var(--c) var(--ink-amt), var(--ink-with)); }
 
     /* ---------- layout ---------- */
-    #sidebar { display: none; }
-    #main { min-height: 100vh; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
-    .content { max-width: 1120px; }
+    #main { min-height: 100vh; max-width: 1180px; margin: 0 auto; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 
     /* ---------- top bar ---------- */
     .topbar {
@@ -236,7 +233,7 @@
     .dock b { display: block; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dock .go { height: 40px; padding: 0 16px; border-radius: 11px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 
-    /* ---------- sidebar rings ---------- */
+    /* ---------- progress rings (arc menu) ---------- */
     .ring { --p: 0; width: 24px; height: 24px; border-radius: 50%; flex: none;
             background: conic-gradient(var(--rc) calc(var(--p) * 1%), var(--ring) 0); display: grid; place-items: center; }
     .ring::after { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--ringbg, var(--raise)); }
@@ -273,25 +270,8 @@
     .finale cite { display: block; color: var(--dim); font-style: normal; margin-top: 6px; }
     .finale .btn { width: 100%; margin-bottom: 14px; }
 
-    /* ---------- sidebar (900px and up) ---------- */
+
     @media (min-width: 900px) {
-      body { display: grid; grid-template-columns: var(--sidebar) 1fr; }
-      #sidebar {
-        display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto;
-        background: var(--raise); border-right: 1px solid var(--sep); padding: 22px 0 16px; --ringbg: var(--raise);
-      }
-      #sidebar .brand { font-weight: 700; font-size: 22px; padding: 0 20px 2px; text-decoration: none; }
-      #sidebar .tally { color: var(--dim); font-size: 15px; padding: 0 20px 12px; }
-      #sidebar .label { color: var(--dim); font-size: 13px; margin: 14px 20px 6px; }
-      #sidebar .navitem { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; min-height: 44px;
-                          margin: 0 10px; padding: 0 10px; border-radius: 10px; text-decoration: none; }
-      #sidebar .navitem[aria-current="page"] { background: color-mix(in srgb, var(--rc, #8e8e93) 24%, var(--raise2)); }
-      #sidebar .foot { margin-top: auto; padding: 16px 20px 0; display: flex; flex-direction: column; gap: 4px; }
-      #sidebar .foot a, #sidebar .foot button { min-height: 36px; display: flex; align-items: center; color: var(--dim); font-size: 15px; text-decoration: none; }
-      #sidebar .foot .danger { color: var(--danger); }
-      .topbar .navbtn.back, .titlebtn svg, .hide-wide { display: none !important; }
-      .titlebtn { cursor: default; }
-      #main { padding-top: 8px; }
       .covers { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
       .dock { margin-left: 16px; }
     }
@@ -317,16 +297,6 @@
 </head>
 <body>
 
-<nav id="sidebar" aria-label="Reading list">
-  <a class="brand" href="index.html">Secret Wars Saga</a>
-  <div class="tally"><span class="readcount">0</span> of <span class="totalcount">258</span> read</div>
-  <div id="side-items"></div>
-  <div class="foot">
-    <a href="index.html">About this guide</a>
-    <button class="danger" data-action="reset">Reset progress</button>
-  </div>
-</nav>
-
 <div id="main">
   <header class="topbar">
     <div id="nav-left"></div>
@@ -339,12 +309,12 @@
       <button id="user-info" class="iconbtn" style="display:none" data-action="account" aria-label="Account" aria-haspopup="menu">
         <span id="user-avatar" class="avatar"></span>
       </button>
-      <button class="iconbtn hide-wide" id="more-btn" data-action="more" aria-label="More" aria-haspopup="menu">
+      <button class="iconbtn" id="more-btn" data-action="more" aria-label="More" aria-haspopup="menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
       </button>
     </div>
   </header>
-  <main id="view" class="content" tabindex="-1"></main>
+  <main id="view" tabindex="-1"></main>
   <div id="dock" class="dock" hidden></div>
 </div>
 
@@ -577,7 +547,7 @@ function arcCard(a, i, readingArc) {
 // ---------- screens ----------
 function renderNext(animate) {
   setArcColor(null);
-  $('#nav-left').innerHTML = `<a class="navbtn plain hide-wide" href="index.html">Secret Wars Saga</a>`;
+  $('#nav-left').innerHTML = `<a class="navbtn plain" href="index.html">Secret Wars Saga</a>`;
   const nx = nextUnread();
   let hero;
   if (nx) {
@@ -751,21 +721,6 @@ function gotoIssue(id) {
   location.hash = `#arc-${at.arc + 1}`;
 }
 
-function renderSidebar(r) {
-  $('#side-items').innerHTML = `
-    <a class="navitem" href="#next" ${r.view === 'next' ? 'aria-current="page"' : ''}>${ICON.next}<span>Up next</span><span></span></a>
-    <a class="navitem" href="#search" ${r.view === 'search' ? 'aria-current="page"' : ''}>${ICON.search}<span>Search</span><span></span></a>
-    <p class="label">Arcs</p>
-    ${DATA.arcs.map((a, i) => `<a class="navitem" href="#arc-${i + 1}" style="--rc:${ARC_COLORS[i]}" ${r.view === 'arc' && r.arc === i ? 'aria-current="page"' : ''}>
-      ${ring(a, i)}<span>${esc(a.name)}</span><span class="n">${arcRead(a)}/${a.issues.length}</span></a>`).join('')}`;
-}
-
-function updateCounts() {
-  const n = totalRead();
-  document.querySelectorAll('.readcount').forEach(el => el.textContent = n);
-  document.querySelectorAll('.totalcount').forEach(el => el.textContent = TOTAL);
-}
-
 function render({ keepScroll = false, animate = false } = {}) {
   if (!DATA) return;
   const y = window.scrollY;
@@ -775,8 +730,6 @@ function render({ keepScroll = false, animate = false } = {}) {
   else if (r.view === 'search') renderSearch();
   else renderNext(animate);
   renderDock(r);
-  renderSidebar(r);
-  updateCounts();
   document.title = (r.view === 'arc' ? DATA.arcs[r.arc].name : r.view === 'search' ? 'Search' : 'Up next') + ' — Secret Wars Saga reading list';
   if (keepScroll) window.scrollTo(0, y);
 }
@@ -849,8 +802,6 @@ function setRead(ids, value, { dated = true } = {}) {
     render({ keepScroll: true, animate: true });
   } else {
     syncCards(ids.length === 1 && value ? ids[0] : null);
-    renderSidebar(r);
-    updateCounts();
   }
   if (finished) setTimeout(showFinale, 400);
 }
@@ -883,7 +834,6 @@ document.addEventListener('click', e => {
   }
   else if (act === 'goto') { e.preventDefault(); gotoIssue(el.dataset.id); }
   else if (act === 'arcmenu') {
-    if (matchMedia('(min-width: 900px)').matches) return; // the sidebar lists the arcs there
     el.getAttribute('aria-expanded') === 'true' ? closeOverlay() : arcMenu(el);
   }
   else if (act === 'arcoptions') arcOptions(el);

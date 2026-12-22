@@ -23,7 +23,7 @@ Sign in with Google to sync your progress across devices — your reading state 
 ## Using it
 
 - **Up next** shows your next unread issue with one button to open it in the Marvel Comics app. On arc and search screens it stays docked at the bottom.
-- **Arcs** each have their own screen. Tap the arc's name to switch arcs on a phone; on iPad and desktop they sit in a sidebar.
+- **Arcs** each have their own screen. Tap the arc's name to switch arcs. Wider screens show more cards per row.
 - **Issue cards** show the cover, series, issue number, release date and the issue's place in the arc. Tick the box, or swipe the card to the right, to mark it read. A tick remembers the date, which drives the "read this week" pace line. "Mark all read" (in the arc's ⋯ menu) records no dates.
 - **Filters** show all or only unread issues, hide optional ones, and jump to the next unread issue.
 - **Search** finds issues across all arcs by series name, issue number or both ("new avengers 12").
