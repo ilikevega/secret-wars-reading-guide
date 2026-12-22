@@ -86,7 +86,9 @@ const GOOGLE_CLIENT_ID = '121487408290-sdlhnt6ab7rfjee0scerl6ca9qk9og0a.apps.goo
 
   // Hide the original buttons once Google's button has replaced them.
   const style = document.createElement('style');
-  style.textContent = '.gsi-replaced { display: none !important; }';
+  // Google's button is a frame. On a page that declares a dark colour scheme, a frame that
+  // doesn't gets a white box behind it unless the frame element is marked light.
+  style.textContent = '.gsi-replaced { display: none !important; } .gsi-button, .gsi-button iframe { color-scheme: light; }';
   document.head.appendChild(style);
 
   const script = document.createElement('script');
