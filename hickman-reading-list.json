@@ -1,13 +1,14 @@
 {
   "title": "Jonathan Hickman's Secret Wars Saga",
   "source": "https://postimg.cc/SJSmWZBK",
-  "notes": "* = optional, not written by Hickman.",
+  "notes": "* = optional, not written by Hickman (except entries noted 'Hickman bonus' or 'Hickman story only').",
   "arcs": [
     {
       "name": "S.H.I.E.L.D.",
       "issues": [
         {
           "id": "31599",
+          "mcId": "14515",
           "title": "S.H.I.E.L.D. (2010) #1",
           "series": "S.H.I.E.L.D. (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/31599/shield_2010_1",
@@ -17,6 +18,7 @@
         },
         {
           "id": "30509",
+          "mcId": "14519",
           "title": "S.H.I.E.L.D. (2010) #2",
           "series": "S.H.I.E.L.D. (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30509/shield_2010_2",
@@ -26,6 +28,7 @@
         },
         {
           "id": "30510",
+          "mcId": "14517",
           "title": "S.H.I.E.L.D. (2010) #3",
           "series": "S.H.I.E.L.D. (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30510/shield_2010_3",
@@ -35,6 +38,7 @@
         },
         {
           "id": "30511",
+          "mcId": "14523",
           "title": "S.H.I.E.L.D. (2010) #4",
           "series": "S.H.I.E.L.D. (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30511/shield_2010_4",
@@ -44,6 +48,7 @@
         },
         {
           "id": "30512",
+          "mcId": "14520",
           "title": "S.H.I.E.L.D. (2010) #5",
           "series": "S.H.I.E.L.D. (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30512/shield_2010_5",
@@ -53,6 +58,7 @@
         },
         {
           "id": "30774",
+          "mcId": "14524",
           "title": "S.H.I.E.L.D. (2010) #6",
           "series": "S.H.I.E.L.D. (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30774/shield_2010_6",
@@ -62,7 +68,8 @@
         },
         {
           "id": "38181",
-          "title": "S.H.I.E.L.D. (2011)",
+          "mcId": "15653",
+          "title": "S.H.I.E.L.D. (2011) #0",
           "series": "S.H.I.E.L.D. (2011 - 2018)",
           "url": "https://www.marvel.com/comics/issue/38181/shield_2011",
           "cover": "http://i.annihil.us/u/prod/marvel/i/mg/9/b0/5c59b5f0e5f43/portrait_incredible.jpg",
@@ -71,6 +78,7 @@
         },
         {
           "id": "38177",
+          "mcId": "15658",
           "title": "S.H.I.E.L.D. (2011) #1",
           "series": "S.H.I.E.L.D. (2011 - 2018)",
           "url": "https://www.marvel.com/comics/issue/38177/shield_2011_1",
@@ -80,6 +88,7 @@
         },
         {
           "id": "38179",
+          "mcId": "15661",
           "title": "S.H.I.E.L.D. (2011) #2",
           "series": "S.H.I.E.L.D. (2011 - 2018)",
           "url": "https://www.marvel.com/comics/issue/38179/shield_2011_2",
@@ -89,6 +98,7 @@
         },
         {
           "id": "38180",
+          "mcId": "15662",
           "title": "S.H.I.E.L.D. (2011) #3",
           "series": "S.H.I.E.L.D. (2011 - 2018)",
           "url": "https://www.marvel.com/comics/issue/38180/shield_2011_3",
@@ -98,6 +108,7 @@
         },
         {
           "id": "38178",
+          "mcId": "15660",
           "title": "S.H.I.E.L.D. (2011) #4",
           "series": "S.H.I.E.L.D. (2011 - 2018)",
           "url": "https://www.marvel.com/comics/issue/38178/shield_2011_4",
@@ -107,6 +118,7 @@
         },
         {
           "id": "38176",
+          "mcId": "15668",
           "title": "S.H.I.E.L.D. (2011) #5",
           "series": "S.H.I.E.L.D. (2011 - 2018)",
           "url": "https://www.marvel.com/comics/issue/38176/shield_2011_5",
@@ -116,6 +128,7 @@
         },
         {
           "id": "38175",
+          "mcId": "15665",
           "title": "S.H.I.E.L.D. (2011) #6",
           "series": "S.H.I.E.L.D. (2011 - 2018)",
           "url": "https://www.marvel.com/comics/issue/38175/shield_2011_6",
@@ -130,6 +143,7 @@
       "issues": [
         {
           "id": "21211",
+          "mcId": "9966",
           "title": "The Mighty Avengers (2007) #13",
           "series": "The Mighty Avengers (2007 - 2010)",
           "url": "https://www.marvel.com/comics/issue/21211/the_mighty_avengers_2007_13",
@@ -139,6 +153,7 @@
         },
         {
           "id": "21969",
+          "mcId": "9969",
           "title": "The Mighty Avengers (2007) #18",
           "series": "The Mighty Avengers (2007 - 2010)",
           "url": "https://www.marvel.com/comics/issue/21969/mighty_avengers_2007_18",
@@ -148,6 +163,7 @@
         },
         {
           "id": "23004",
+          "mcId": "22550",
           "title": "Dark Reign: New Nation (2008) #1",
           "series": "Dark Reign: New Nation (2008)",
           "url": "https://www.marvel.com/comics/issue/23004/dark_reign_new_nation_2008_1",
@@ -157,6 +173,7 @@
         },
         {
           "id": "23648",
+          "mcId": "22629",
           "title": "Secret Warriors (2009) #1",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/23648/secret_warriors_2009_1",
@@ -166,6 +183,7 @@
         },
         {
           "id": "23812",
+          "mcId": "22630",
           "title": "Secret Warriors (2009) #2",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/23812/secret_warriors_2009_2",
@@ -175,6 +193,7 @@
         },
         {
           "id": "24002",
+          "mcId": "22632",
           "title": "Secret Warriors (2009) #3",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/24002/secret_warriors_2009_3",
@@ -184,6 +203,7 @@
         },
         {
           "id": "24208",
+          "mcId": "22636",
           "title": "Secret Warriors (2009) #4",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/24208/secret_warriors_2009_4",
@@ -193,6 +213,7 @@
         },
         {
           "id": "26287",
+          "mcId": "22635",
           "title": "Secret Warriors (2009) #5",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/26287/secret_warriors_2009_5",
@@ -202,6 +223,7 @@
         },
         {
           "id": "26288",
+          "mcId": "22640",
           "title": "Secret Warriors (2009) #6",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/26288/secret_warriors_2009_6",
@@ -211,6 +233,7 @@
         },
         {
           "id": "26289",
+          "mcId": "22642",
           "title": "Secret Warriors (2009) #7",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/26289/secret_warriors_2009_7",
@@ -220,6 +243,7 @@
         },
         {
           "id": "26290",
+          "mcId": "22643",
           "title": "Secret Warriors (2009) #8",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/26290/secret_warriors_2009_8",
@@ -229,6 +253,7 @@
         },
         {
           "id": "26291",
+          "mcId": "22644",
           "title": "Secret Warriors (2009) #9",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/26291/secret_warriors_2009_9",
@@ -238,6 +263,7 @@
         },
         {
           "id": "27422",
+          "mcId": "14235",
           "title": "Dark Reign: The List - Secret Warriors (2009) #1",
           "series": "Dark Reign: The List - Secret Warriors (2009)",
           "url": "https://www.marvel.com/comics/issue/27422/dark_reign_the_list_-_secret_warriors_2009_1",
@@ -247,6 +273,7 @@
         },
         {
           "id": "26283",
+          "mcId": "22647",
           "title": "Secret Warriors (2009) #10",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/26283/secret_warriors_2009_10",
@@ -256,6 +283,7 @@
         },
         {
           "id": "26284",
+          "mcId": "22648",
           "title": "Secret Warriors (2009) #11",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/26284/secret_warriors_2009_11",
@@ -265,6 +293,7 @@
         },
         {
           "id": "26285",
+          "mcId": "22649",
           "title": "Secret Warriors (2009) #12",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/26285/secret_warriors_2009_12",
@@ -274,6 +303,7 @@
         },
         {
           "id": "30174",
+          "mcId": "13900",
           "title": "Secret Warriors (2009) #13",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30174/secret_warriors_2009_13",
@@ -283,6 +313,7 @@
         },
         {
           "id": "30175",
+          "mcId": "13902",
           "title": "Secret Warriors (2009) #14",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30175/secret_warriors_2009_14",
@@ -292,6 +323,7 @@
         },
         {
           "id": "32559",
+          "mcId": "13901",
           "title": "Secret Warriors (2009) #15",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/32559/secret_warriors_2009_15",
@@ -301,6 +333,7 @@
         },
         {
           "id": "30177",
+          "mcId": "13904",
           "title": "Secret Warriors (2009) #16",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30177/secret_warriors_2009_16",
@@ -310,6 +343,7 @@
         },
         {
           "id": "32930",
+          "mcId": "14610",
           "title": "Siege: Secret Warriors (2010) #1",
           "series": "Siege: Secret Warriors (2010)",
           "url": "https://www.marvel.com/comics/issue/32930/siege_secret_warriors_2010_1",
@@ -319,6 +353,7 @@
         },
         {
           "id": "30714",
+          "mcId": "13905",
           "title": "Secret Warriors (2009) #17",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30714/secret_warriors_2009_17",
@@ -328,6 +363,7 @@
         },
         {
           "id": "30178",
+          "mcId": "13903",
           "title": "Secret Warriors (2009) #18",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30178/secret_warriors_2009_18",
@@ -337,6 +373,7 @@
         },
         {
           "id": "30179",
+          "mcId": "13906",
           "title": "Secret Warriors (2009) #19",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30179/secret_warriors_2009_19",
@@ -346,6 +383,7 @@
         },
         {
           "id": "30180",
+          "mcId": "13908",
           "title": "Secret Warriors (2009) #20",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30180/secret_warriors_2009_20",
@@ -355,6 +393,7 @@
         },
         {
           "id": "30181",
+          "mcId": "13907",
           "title": "Secret Warriors (2009) #21",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30181/secret_warriors_2009_21",
@@ -364,6 +403,7 @@
         },
         {
           "id": "30182",
+          "mcId": "13910",
           "title": "Secret Warriors (2009) #22",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30182/secret_warriors_2009_22",
@@ -373,6 +413,7 @@
         },
         {
           "id": "30183",
+          "mcId": "13912",
           "title": "Secret Warriors (2009) #23",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30183/secret_warriors_2009_23",
@@ -382,6 +423,7 @@
         },
         {
           "id": "30184",
+          "mcId": "13911",
           "title": "Secret Warriors (2009) #24",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/30184/secret_warriors_2009_24",
@@ -391,6 +433,7 @@
         },
         {
           "id": "36492",
+          "mcId": "13913",
           "title": "Secret Warriors (2009) #25",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/36492/secret_warriors_2009_25",
@@ -400,6 +443,7 @@
         },
         {
           "id": "36491",
+          "mcId": "13915",
           "title": "Secret Warriors (2009) #26",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/36491/secret_warriors_2009_26",
@@ -409,6 +453,7 @@
         },
         {
           "id": "36493",
+          "mcId": "13916",
           "title": "Secret Warriors (2009) #27",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/36493/secret_warriors_2009_27",
@@ -418,6 +463,7 @@
         },
         {
           "id": "36494",
+          "mcId": "13914",
           "title": "Secret Warriors (2009) #28",
           "series": "Secret Warriors (2009 - 2011)",
           "url": "https://www.marvel.com/comics/issue/36494/secret_warriors_2009_28",
@@ -432,6 +478,7 @@
       "issues": [
         {
           "id": "23843",
+          "mcId": "22682",
           "title": "Dark Reign: Fantastic Four (2009) #1",
           "series": "Dark Reign: Fantastic Four (2009)",
           "url": "https://www.marvel.com/comics/issue/23843/dark_reign_fantastic_four_2009_1",
@@ -441,6 +488,7 @@
         },
         {
           "id": "24043",
+          "mcId": "22689",
           "title": "Dark Reign: Fantastic Four (2009) #2",
           "series": "Dark Reign: Fantastic Four (2009)",
           "url": "https://www.marvel.com/comics/issue/24043/dark_reign_fantastic_four_2009_2",
@@ -450,6 +498,7 @@
         },
         {
           "id": "24245",
+          "mcId": "22687",
           "title": "Dark Reign: Fantastic Four (2009) #3",
           "series": "Dark Reign: Fantastic Four (2009)",
           "url": "https://www.marvel.com/comics/issue/24245/dark_reign_fantastic_four_2009_3",
@@ -459,6 +508,7 @@
         },
         {
           "id": "24834",
+          "mcId": "22688",
           "title": "Dark Reign: Fantastic Four (2009) #4",
           "series": "Dark Reign: Fantastic Four (2009)",
           "url": "https://www.marvel.com/comics/issue/24834/dark_reign_fantastic_four_2009_4",
@@ -468,6 +518,7 @@
         },
         {
           "id": "24835",
+          "mcId": "22692",
           "title": "Dark Reign: Fantastic Four (2009) #5",
           "series": "Dark Reign: Fantastic Four (2009)",
           "url": "https://www.marvel.com/comics/issue/24835/dark_reign_fantastic_four_2009_5",
@@ -477,6 +528,7 @@
         },
         {
           "id": "25182",
+          "mcId": "8009",
           "title": "Fantastic Four (1998) #570",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/25182/fantastic_four_1998_570",
@@ -486,6 +538,7 @@
         },
         {
           "id": "25183",
+          "mcId": "8012",
           "title": "Fantastic Four (1998) #571",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/25183/fantastic_four_1998_571",
@@ -495,6 +548,7 @@
         },
         {
           "id": "25184",
+          "mcId": "8013",
           "title": "Fantastic Four (1998) #572",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/25184/fantastic_four_1998_572",
@@ -504,6 +558,7 @@
         },
         {
           "id": "25185",
+          "mcId": "8014",
           "title": "Fantastic Four (1998) #573",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/25185/fantastic_four_1998_573",
@@ -513,6 +568,7 @@
         },
         {
           "id": "25186",
+          "mcId": "8015",
           "title": "Fantastic Four (1998) #574",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/25186/fantastic_four_1998_574",
@@ -522,6 +578,7 @@
         },
         {
           "id": "25187",
+          "mcId": "8020",
           "title": "Fantastic Four (1998) #575",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/25187/fantastic_four_1998_575",
@@ -531,6 +588,7 @@
         },
         {
           "id": "25188",
+          "mcId": "8018",
           "title": "Fantastic Four (1998) #576",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/25188/fantastic_four_1998_576",
@@ -540,6 +598,7 @@
         },
         {
           "id": "29597",
+          "mcId": "8019",
           "title": "Fantastic Four (1998) #577",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/29597/fantastic_four_1998_577",
@@ -549,6 +608,7 @@
         },
         {
           "id": "32548",
+          "mcId": "8017",
           "title": "Fantastic Four (1998) #578",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/32548/fantastic_four_1998_578",
@@ -558,6 +618,7 @@
         },
         {
           "id": "29599",
+          "mcId": "8024",
           "title": "Fantastic Four (1998) #579",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/29599/fantastic_four_1998_579",
@@ -567,6 +628,7 @@
         },
         {
           "id": "29600",
+          "mcId": "8027",
           "title": "Fantastic Four (1998) #580",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/29600/fantastic_four_1998_580",
@@ -576,6 +638,7 @@
         },
         {
           "id": "29601",
+          "mcId": "8022",
           "title": "Fantastic Four (1998) #581",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/29601/fantastic_four_1998_581",
@@ -585,6 +648,7 @@
         },
         {
           "id": "29602",
+          "mcId": "8028",
           "title": "Fantastic Four (1998) #582",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/29602/fantastic_four_1998_582",
@@ -594,6 +658,7 @@
         },
         {
           "id": "29603",
+          "mcId": "8029",
           "title": "Fantastic Four (1998) #583",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/29603/fantastic_four_1998_583",
@@ -603,6 +668,7 @@
         },
         {
           "id": "29604",
+          "mcId": "8031",
           "title": "Fantastic Four (1998) #584",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/29604/fantastic_four_1998_584",
@@ -612,6 +678,7 @@
         },
         {
           "id": "29605",
+          "mcId": "8034",
           "title": "Fantastic Four (1998) #585",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/29605/fantastic_four_1998_585",
@@ -621,6 +688,7 @@
         },
         {
           "id": "29606",
+          "mcId": "8036",
           "title": "Fantastic Four (1998) #586",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/29606/fantastic_four_1998_586",
@@ -630,6 +698,7 @@
         },
         {
           "id": "36060",
+          "mcId": "8037",
           "title": "Fantastic Four (1998) #587",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/36060/fantastic_four_1998_587",
@@ -639,6 +708,7 @@
         },
         {
           "id": "36059",
+          "mcId": "8045",
           "title": "Fantastic Four (1998) #588",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/36059/fantastic_four_1998_588",
@@ -648,6 +718,7 @@
         },
         {
           "id": "37398",
+          "mcId": "15564",
           "title": "FF (2011) #1",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/37398/ff_2011_1",
@@ -657,6 +728,7 @@
         },
         {
           "id": "37400",
+          "mcId": "15565",
           "title": "FF (2011) #2",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/37400/ff_2011_2",
@@ -666,6 +738,7 @@
         },
         {
           "id": "37404",
+          "mcId": "15567",
           "title": "FF (2011) #3",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/37404/ff_2011_3",
@@ -675,6 +748,7 @@
         },
         {
           "id": "37403",
+          "mcId": "15571",
           "title": "FF (2011) #4",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/37403/ff_2011_4",
@@ -684,6 +758,7 @@
         },
         {
           "id": "37402",
+          "mcId": "15573",
           "title": "FF (2011) #5",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/37402/ff_2011_5",
@@ -693,6 +768,7 @@
         },
         {
           "id": "37395",
+          "mcId": "15570",
           "title": "FF (2011) #6",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/37395/ff_2011_6",
@@ -702,6 +778,7 @@
         },
         {
           "id": "37401",
+          "mcId": "15578",
           "title": "FF (2011) #7",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/37401/ff_2011_7",
@@ -711,6 +788,7 @@
         },
         {
           "id": "37397",
+          "mcId": "15580",
           "title": "FF (2011) #8",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/37397/ff_2011_8",
@@ -720,6 +798,7 @@
         },
         {
           "id": "38609",
+          "mcId": "15576",
           "title": "FF (2011) #9",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/38609/ff_2011_9",
@@ -729,6 +808,7 @@
         },
         {
           "id": "38608",
+          "mcId": "15583",
           "title": "FF (2011) #10",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/38608/ff_2011_10",
@@ -738,6 +818,7 @@
         },
         {
           "id": "38607",
+          "mcId": "15582",
           "title": "FF (2011) #11",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/38607/ff_2011_11",
@@ -747,6 +828,7 @@
         },
         {
           "id": "37399",
+          "mcId": "8044",
           "title": "Fantastic Four (1998) #600",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/37399/fantastic_four_1998_600",
@@ -756,6 +838,7 @@
         },
         {
           "id": "41197",
+          "mcId": "15585",
           "title": "FF (2011) #12",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41197/ff_2011_12",
@@ -765,6 +848,7 @@
         },
         {
           "id": "38796",
+          "mcId": "8046",
           "title": "Fantastic Four (1998) #601",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/38796/fantastic_four_1998_601",
@@ -774,6 +858,7 @@
         },
         {
           "id": "41207",
+          "mcId": "15587",
           "title": "FF (2011) #13",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41207/ff_2011_13",
@@ -783,6 +868,7 @@
         },
         {
           "id": "38795",
+          "mcId": "8047",
           "title": "Fantastic Four (1998) #602",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/38795/fantastic_four_1998_602",
@@ -792,6 +878,7 @@
         },
         {
           "id": "41206",
+          "mcId": "15594",
           "title": "FF (2011) #14",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41206/ff_2011_14",
@@ -801,6 +888,7 @@
         },
         {
           "id": "38797",
+          "mcId": "8049",
           "title": "Fantastic Four (1998) #603",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/38797/fantastic_four_1998_603",
@@ -810,6 +898,7 @@
         },
         {
           "id": "41204",
+          "mcId": "15590",
           "title": "FF (2011) #15",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41204/ff_2011_15",
@@ -819,6 +908,7 @@
         },
         {
           "id": "40471",
+          "mcId": "8051",
           "title": "Fantastic Four (1998) #604",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/40471/fantastic_four_1998_604",
@@ -828,6 +918,7 @@
         },
         {
           "id": "41201",
+          "mcId": "15593",
           "title": "FF (2011) #16",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41201/ff_2011_16",
@@ -837,6 +928,7 @@
         },
         {
           "id": "40476",
+          "mcId": "8053",
           "title": "Fantastic Four (1998) #605",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/40476/fantastic_four_1998_605",
@@ -846,6 +938,7 @@
         },
         {
           "id": "43353",
+          "mcId": "8054",
           "title": "Fantastic Four (1998) #605.1",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/43353/fantastic_four_1998_605.1",
@@ -855,6 +948,7 @@
         },
         {
           "id": "40464",
+          "mcId": "8057",
           "title": "Fantastic Four (1998) #606",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/40464/fantastic_four_1998_606",
@@ -864,6 +958,7 @@
         },
         {
           "id": "41200",
+          "mcId": "15595",
           "title": "FF (2011) #17",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41200/ff_2011_17",
@@ -873,6 +968,7 @@
         },
         {
           "id": "41203",
+          "mcId": "15601",
           "title": "FF (2011) #18",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41203/ff_2011_18",
@@ -882,6 +978,7 @@
         },
         {
           "id": "40467",
+          "mcId": "8055",
           "title": "Fantastic Four (1998) #607",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/40467/fantastic_four_1998_607",
@@ -891,6 +988,7 @@
         },
         {
           "id": "40474",
+          "mcId": "8058",
           "title": "Fantastic Four (1998) #608",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/40474/fantastic_four_1998_608",
@@ -900,6 +998,7 @@
         },
         {
           "id": "41199",
+          "mcId": "15597",
           "title": "FF (2011) #19",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41199/ff_2011_19",
@@ -909,6 +1008,7 @@
         },
         {
           "id": "41202",
+          "mcId": "15602",
           "title": "FF (2011) #20",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41202/ff_2011_20",
@@ -918,6 +1018,7 @@
         },
         {
           "id": "41198",
+          "mcId": "15604",
           "title": "FF (2011) #21",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41198/ff_2011_21",
@@ -927,6 +1028,7 @@
         },
         {
           "id": "40479",
+          "mcId": "8062",
           "title": "Fantastic Four (1998) #609",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/40479/fantastic_four_1998_609",
@@ -936,6 +1038,7 @@
         },
         {
           "id": "40478",
+          "mcId": "8060",
           "title": "Fantastic Four (1998) #610",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/40478/fantastic_four_1998_610",
@@ -945,6 +1048,7 @@
         },
         {
           "id": "41208",
+          "mcId": "15607",
           "title": "FF (2011) #22",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41208/ff_2011_22",
@@ -954,6 +1058,7 @@
         },
         {
           "id": "40465",
+          "mcId": "8065",
           "title": "Fantastic Four (1998) #611",
           "series": "Fantastic Four (1998 - 2012)",
           "url": "https://www.marvel.com/comics/issue/40465/fantastic_four_1998_611",
@@ -963,6 +1068,7 @@
         },
         {
           "id": "41205",
+          "mcId": "15606",
           "title": "FF (2011) #23",
           "series": "FF (2011 - 2012)",
           "url": "https://www.marvel.com/comics/issue/41205/ff_2011_23",
@@ -977,6 +1083,7 @@
       "issues": [
         {
           "id": "33579",
+          "mcId": "15210",
           "title": "Ultimate Comics Thor (2010) #1",
           "series": "Ultimate Comics Thor (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/33579/ultimate_comics_thor_2010_1",
@@ -986,6 +1093,7 @@
         },
         {
           "id": "33576",
+          "mcId": "15215",
           "title": "Ultimate Comics Thor (2010) #2",
           "series": "Ultimate Comics Thor (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/33576/ultimate_comics_thor_2010_2",
@@ -995,6 +1103,7 @@
         },
         {
           "id": "33577",
+          "mcId": "15216",
           "title": "Ultimate Comics Thor (2010) #3",
           "series": "Ultimate Comics Thor (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/33577/ultimate_comics_thor_2010_3",
@@ -1004,6 +1113,7 @@
         },
         {
           "id": "33578",
+          "mcId": "15218",
           "title": "Ultimate Comics Thor (2010) #4",
           "series": "Ultimate Comics Thor (2010 - 2011)",
           "url": "https://www.marvel.com/comics/issue/33578/ultimate_comics_thor_2010_4",
@@ -1013,6 +1123,7 @@
         },
         {
           "id": "39966",
+          "mcId": "15887",
           "title": "Ultimate Fallout (2011) #2",
           "series": "Ultimate Fallout (2011)",
           "url": "https://www.marvel.com/comics/issue/39966/ultimate_fallout_2011_2",
@@ -1023,6 +1134,7 @@
         },
         {
           "id": "39965",
+          "mcId": "15882",
           "title": "Ultimate Fallout (2011) #3",
           "series": "Ultimate Fallout (2011)",
           "url": "https://www.marvel.com/comics/issue/39965/ultimate_fallout_2011_3",
@@ -1033,6 +1145,7 @@
         },
         {
           "id": "39962",
+          "mcId": "15886",
           "title": "Ultimate Fallout (2011) #4",
           "series": "Ultimate Fallout (2011)",
           "url": "https://www.marvel.com/comics/issue/39962/ultimate_fallout_2011_4",
@@ -1043,6 +1156,7 @@
         },
         {
           "id": "39963",
+          "mcId": "15884",
           "title": "Ultimate Fallout (2011) #5",
           "series": "Ultimate Fallout (2011)",
           "url": "https://www.marvel.com/comics/issue/39963/ultimate_fallout_2011_5",
@@ -1053,6 +1167,7 @@
         },
         {
           "id": "39964",
+          "mcId": "15889",
           "title": "Ultimate Fallout (2011) #6",
           "series": "Ultimate Fallout (2011)",
           "url": "https://www.marvel.com/comics/issue/39964/ultimate_fallout_2011_6",
@@ -1063,6 +1178,7 @@
         },
         {
           "id": "38950",
+          "mcId": "6",
           "title": "Ultimate Comics Hawkeye (2011) #1",
           "series": "Ultimate Comics Hawkeye (2011)",
           "url": "https://www.marvel.com/comics/issue/38950/ultimate_comics_hawkeye_2011_1",
@@ -1072,6 +1188,7 @@
         },
         {
           "id": "38951",
+          "mcId": "7",
           "title": "Ultimate Comics Hawkeye (2011) #2",
           "series": "Ultimate Comics Hawkeye (2011)",
           "url": "https://www.marvel.com/comics/issue/38951/ultimate_comics_hawkeye_2011_2",
@@ -1081,6 +1198,7 @@
         },
         {
           "id": "38944",
+          "mcId": "8",
           "title": "Ultimate Comics Hawkeye (2011) #3",
           "series": "Ultimate Comics Hawkeye (2011)",
           "url": "https://www.marvel.com/comics/issue/38944/ultimate_comics_hawkeye_2011_3",
@@ -1090,6 +1208,7 @@
         },
         {
           "id": "38943",
+          "mcId": "9",
           "title": "Ultimate Comics Hawkeye (2011) #4",
           "series": "Ultimate Comics Hawkeye (2011)",
           "url": "https://www.marvel.com/comics/issue/38943/ultimate_comics_hawkeye_2011_4",
@@ -1099,6 +1218,7 @@
         },
         {
           "id": "38693",
+          "mcId": "15983",
           "title": "Ultimate Comics Ultimates (2011) #1",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38693/ultimate_comics_ultimates_2011_1",
@@ -1108,6 +1228,7 @@
         },
         {
           "id": "38690",
+          "mcId": "15985",
           "title": "Ultimate Comics Ultimates (2011) #2",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38690/ultimate_comics_ultimates_2011_2",
@@ -1117,6 +1238,7 @@
         },
         {
           "id": "38687",
+          "mcId": "15989",
           "title": "Ultimate Comics Ultimates (2011) #3",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38687/ultimate_comics_ultimates_2011_3",
@@ -1126,6 +1248,7 @@
         },
         {
           "id": "38689",
+          "mcId": "15991",
           "title": "Ultimate Comics Ultimates (2011) #4",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38689/ultimate_comics_ultimates_2011_4",
@@ -1135,6 +1258,7 @@
         },
         {
           "id": "38691",
+          "mcId": "15987",
           "title": "Ultimate Comics Ultimates (2011) #5",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38691/ultimate_comics_ultimates_2011_5",
@@ -1144,6 +1268,7 @@
         },
         {
           "id": "38695",
+          "mcId": "15992",
           "title": "Ultimate Comics Ultimates (2011) #6",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38695/ultimate_comics_ultimates_2011_6",
@@ -1153,6 +1278,7 @@
         },
         {
           "id": "38686",
+          "mcId": "15993",
           "title": "Ultimate Comics Ultimates (2011) #7",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38686/ultimate_comics_ultimates_2011_7",
@@ -1162,6 +1288,7 @@
         },
         {
           "id": "38685",
+          "mcId": "15994",
           "title": "Ultimate Comics Ultimates (2011) #8",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38685/ultimate_comics_ultimates_2011_8",
@@ -1171,6 +1298,7 @@
         },
         {
           "id": "38696",
+          "mcId": "15997",
           "title": "Ultimate Comics Ultimates (2011) #9",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38696/ultimate_comics_ultimates_2011_9",
@@ -1180,6 +1308,7 @@
         },
         {
           "id": "38688",
+          "mcId": "15999",
           "title": "Ultimate Comics Ultimates (2011) #10",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38688/ultimate_comics_ultimates_2011_10",
@@ -1189,6 +1318,7 @@
         },
         {
           "id": "38692",
+          "mcId": "15995",
           "title": "Ultimate Comics Ultimates (2011) #11",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38692/ultimate_comics_ultimates_2011_11",
@@ -1198,6 +1328,7 @@
         },
         {
           "id": "38694",
+          "mcId": "15996",
           "title": "Ultimate Comics Ultimates (2011) #12",
           "series": "Ultimate Comics Ultimates (2011 - 2013)",
           "url": "https://www.marvel.com/comics/issue/38694/ultimate_comics_ultimates_2011_12",
@@ -1211,7 +1342,74 @@
       "name": "Avengers World",
       "issues": [
         {
+          "id": "23555",
+          "mcId": "22562",
+          "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #1",
+          "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
+          "url": "https://www.marvel.com/comics/issue/23555/astonishing_tales_mojoworld_digital_comic_2008_1",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/6354eed7-3067-4774-b69a-32f55822a409.jpg?type=f540_810_jpg",
+          "releaseDate": "2008-12-24",
+          "optional": true,
+          "note": "Hickman bonus"
+        },
+        {
+          "id": "23556",
+          "mcId": "22568",
+          "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #2",
+          "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
+          "url": "https://www.marvel.com/comics/issue/23556/astonishing_tales_mojoworld_digital_comic_2008_2",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/beb6ca12-40b9-4fff-90fc-3744969add18.jpg?type=f540_810_jpg",
+          "releaseDate": "2009-01-28",
+          "optional": true,
+          "note": "Hickman bonus"
+        },
+        {
+          "id": "23557",
+          "mcId": "22567",
+          "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #3",
+          "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
+          "url": "https://www.marvel.com/comics/issue/23557/astonishing_tales_mojoworld_digital_comic_2008_3",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/1d147048-96a9-47b0-b8f7-5b9ab24504a3.jpg?type=f540_810_jpg",
+          "releaseDate": "2009-02-25",
+          "optional": true,
+          "note": "Hickman bonus"
+        },
+        {
+          "id": "23558",
+          "mcId": "22571",
+          "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #4",
+          "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
+          "url": "https://www.marvel.com/comics/issue/23558/astonishing_tales_mojoworld_digital_comic_2008_4",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/6c9a0ca4-63a1-4145-a83f-416fb6b1d622.jpg?type=f540_810_jpg",
+          "releaseDate": "2009-03-25",
+          "optional": true,
+          "note": "Hickman bonus"
+        },
+        {
+          "id": "23559",
+          "mcId": "22569",
+          "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #5",
+          "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
+          "url": "https://www.marvel.com/comics/issue/23559/astonishing_tales_mojoworld_digital_comic_2008_5",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/fd018362-8295-4422-825d-91dad4623d3c.jpg?type=f540_810_jpg",
+          "releaseDate": "2009-04-22",
+          "optional": true,
+          "note": "Hickman bonus"
+        },
+        {
+          "id": "23560",
+          "mcId": "22570",
+          "title": "Astonishing Tales: Mojoworld Digital Comic (2008) #6",
+          "series": "Astonishing Tales: Mojoworld Digital Comic (2008 - 2009)",
+          "url": "https://www.marvel.com/comics/issue/23560/astonishing_tales_mojoworld_digital_comic_2008_6",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1600/c4bdb6fa-a251-490e-91c7-56e63982153e.jpg?type=f540_810_jpg",
+          "releaseDate": "2009-05-27",
+          "optional": true,
+          "note": "Hickman bonus"
+        },
+        {
           "id": "43528",
+          "mcId": "16899",
           "title": "Avengers (2012) #1",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43528/avengers_2012_1",
@@ -1221,6 +1419,7 @@
         },
         {
           "id": "43532",
+          "mcId": "16902",
           "title": "Avengers (2012) #2",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43532/avengers_2012_2",
@@ -1230,6 +1429,7 @@
         },
         {
           "id": "43533",
+          "mcId": "16903",
           "title": "Avengers (2012) #3",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43533/avengers_2012_3",
@@ -1239,6 +1439,7 @@
         },
         {
           "id": "43512",
+          "mcId": "17023",
           "title": "New Avengers (2013) #1",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43512/new_avengers_2013_1",
@@ -1248,6 +1449,7 @@
         },
         {
           "id": "43516",
+          "mcId": "17025",
           "title": "New Avengers (2013) #2",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43516/new_avengers_2013_2",
@@ -1257,6 +1459,7 @@
         },
         {
           "id": "43517",
+          "mcId": "17021",
           "title": "New Avengers (2013) #3",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43517/new_avengers_2013_3",
@@ -1266,6 +1469,7 @@
         },
         {
           "id": "43534",
+          "mcId": "16904",
           "title": "Avengers (2012) #4",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43534/avengers_2012_4",
@@ -1275,6 +1479,7 @@
         },
         {
           "id": "43535",
+          "mcId": "16905",
           "title": "Avengers (2012) #5",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43535/avengers_2012_5",
@@ -1284,6 +1489,7 @@
         },
         {
           "id": "43518",
+          "mcId": "17026",
           "title": "New Avengers (2013) #4",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43518/new_avengers_2013_4",
@@ -1293,6 +1499,7 @@
         },
         {
           "id": "43519",
+          "mcId": "17027",
           "title": "New Avengers (2013) #5",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43519/new_avengers_2013_5",
@@ -1302,6 +1509,7 @@
         },
         {
           "id": "43520",
+          "mcId": "17031",
           "title": "New Avengers (2013) #6",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43520/new_avengers_2013_6",
@@ -1310,7 +1518,19 @@
           "optional": false
         },
         {
+          "id": "mc-14228",
+          "mcId": "14228",
+          "title": "Shang-Chi: Master of Kung Fu (2009) #1",
+          "series": "Shang-Chi: Master of Kung Fu (2009)",
+          "url": "https://www.marvelcomicsapp.com/issues/14228",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1537/8a1bcfab-25f6-41f5-88da-517caa12256b.jpg?type=f540_810_jpg",
+          "releaseDate": "2009-09-30",
+          "optional": true,
+          "note": "Hickman story only"
+        },
+        {
           "id": "43536",
+          "mcId": "16909",
           "title": "Avengers (2012) #6",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43536/avengers_2012_6",
@@ -1320,6 +1540,7 @@
         },
         {
           "id": "43537",
+          "mcId": "16911",
           "title": "Avengers (2012) #7",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43537/avengers_2012_7",
@@ -1329,6 +1550,7 @@
         },
         {
           "id": "43538",
+          "mcId": "16907",
           "title": "Avengers (2012) #8",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43538/avengers_2012_8",
@@ -1338,6 +1560,7 @@
         },
         {
           "id": "43539",
+          "mcId": "16917",
           "title": "Avengers (2012) #9",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43539/avengers_2012_9",
@@ -1347,6 +1570,7 @@
         },
         {
           "id": "43540",
+          "mcId": "16919",
           "title": "Avengers (2012) #10",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43540/avengers_2012_10",
@@ -1356,6 +1580,7 @@
         },
         {
           "id": "43541",
+          "mcId": "16914",
           "title": "Avengers (2012) #11",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43541/avengers_2012_11",
@@ -1365,6 +1590,7 @@
         },
         {
           "id": 43542,
+          "mcId": "16916",
           "title": "Avengers (2012) #12",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43542/avengers_2012_12",
@@ -1374,6 +1600,7 @@
         },
         {
           "id": 43543,
+          "mcId": "16921",
           "title": "Avengers (2012) #13",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43543/avengers_2012_13",
@@ -1383,6 +1610,7 @@
         },
         {
           "id": "43521",
+          "mcId": "17037",
           "title": "New Avengers (2013) #7",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43521/new_avengers_2013_7",
@@ -1396,7 +1624,18 @@
       "name": "Infinity",
       "issues": [
         {
+          "id": "mc-36671",
+          "mcId": "36671",
+          "title": "Free Comic Book Day 2013 (Infinity) #1",
+          "series": "Free Comic Book Day 2013 (Infinity) (2013)",
+          "url": "https://www.marvelcomicsapp.com/issues/36671",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20261012/0425/dd6f0da5-8a28-47c5-8c61-182816d4b2d6.jpg?type=f540_810_jpg",
+          "releaseDate": "2013-05-04",
+          "optional": false
+        },
+        {
           "id": "43544",
+          "mcId": "16920",
           "title": "Avengers (2012) #14",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43544/avengers_2012_14",
@@ -1406,6 +1645,7 @@
         },
         {
           "id": "43545",
+          "mcId": "16929",
           "title": "Avengers (2012) #15",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43545/avengers_2012_15",
@@ -1415,6 +1655,7 @@
         },
         {
           "id": "43546",
+          "mcId": "16927",
           "title": "Avengers (2012) #16",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43546/avengers_2012_16",
@@ -1424,6 +1665,7 @@
         },
         {
           "id": "43547",
+          "mcId": "16930",
           "title": "Avengers (2012) #17",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43547/avengers_2012_17",
@@ -1433,6 +1675,7 @@
         },
         {
           "id": 43522,
+          "mcId": "17032",
           "title": "New Avengers (2013) #8",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43522/new_avengers_2013_8",
@@ -1442,6 +1685,7 @@
         },
         {
           "id": "47120",
+          "mcId": "17397",
           "title": "Infinity (2013) #1",
           "series": "Infinity (2013)",
           "url": "https://www.marvel.com/comics/issue/47120/infinity_2013_1",
@@ -1450,7 +1694,18 @@
           "optional": false
         },
         {
+          "id": "47849",
+          "mcId": "17408",
+          "title": "Infinity: Against the Tide Infinite Comic (2013) #1",
+          "series": "Infinity: Against the Tide Infinite Comic (2013)",
+          "url": "https://www.marvel.com/comics/issue/47849/infinity_against_the_tide_infinite_comic_2013_1",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1546/68bf802d-ca84-45f0-8c04-3f7b4439c880.jpg?type=f540_810_jpg",
+          "releaseDate": "2013-08-14",
+          "optional": true
+        },
+        {
           "id": "43548",
+          "mcId": "16933",
           "title": "Avengers (2012) #18",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43548/avengers_2012_18",
@@ -1460,6 +1715,7 @@
         },
         {
           "id": "43523",
+          "mcId": "17034",
           "title": "New Avengers (2013) #9",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43523/new_avengers_2013_9",
@@ -1469,6 +1725,7 @@
         },
         {
           "id": "47123",
+          "mcId": "17395",
           "title": "Infinity (2013) #2",
           "series": "Infinity (2013)",
           "url": "https://www.marvel.com/comics/issue/47123/infinity_2013_2",
@@ -1477,7 +1734,18 @@
           "optional": false
         },
         {
+          "id": "47850",
+          "mcId": "17409",
+          "title": "Infinity: Against the Tide Infinite Comic (2013) #2",
+          "series": "Infinity: Against the Tide Infinite Comic (2013)",
+          "url": "https://www.marvel.com/comics/issue/47850/infinity_against_the_tide_infinite_comic_2013_2",
+          "cover": "https://dcp-ops-phinf.pstatic.net/20260825/1546/24b2e6fc-292f-4ac0-a77b-9f6c8f428a6c.jpg?type=f540_810_jpg",
+          "releaseDate": "2013-09-04",
+          "optional": true
+        },
+        {
           "id": "43549",
+          "mcId": "16935",
           "title": "Avengers (2012) #19",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43549/avengers_2012_19",
@@ -1487,6 +1755,7 @@
         },
         {
           "id": "43524",
+          "mcId": "17036",
           "title": "New Avengers (2013) #10",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43524/new_avengers_2013_10",
@@ -1496,6 +1765,7 @@
         },
         {
           "id": "47124",
+          "mcId": "17396",
           "title": "Infinity (2013) #3",
           "series": "Infinity (2013)",
           "url": "https://www.marvel.com/comics/issue/47124/infinity_2013_3",
@@ -1505,6 +1775,7 @@
         },
         {
           "id": "43550",
+          "mcId": "16932",
           "title": "Avengers (2012) #20",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43550/avengers_2012_20",
@@ -1514,6 +1785,7 @@
         },
         {
           "id": "47125",
+          "mcId": "17400",
           "title": "Infinity (2013) #4",
           "series": "Infinity (2013)",
           "url": "https://www.marvel.com/comics/issue/47125/infinity_2013_4",
@@ -1523,6 +1795,7 @@
         },
         {
           "id": "46927",
+          "mcId": "16937",
           "title": "Avengers (2012) #21",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/46927/avengers_2012_21",
@@ -1532,6 +1805,7 @@
         },
         {
           "id": "43525",
+          "mcId": "17039",
           "title": "New Avengers (2013) #11",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43525/new_avengers_2013_11",
@@ -1541,6 +1815,7 @@
         },
         {
           "id": "47126",
+          "mcId": "17402",
           "title": "Infinity (2013) #5",
           "series": "Infinity (2013)",
           "url": "https://www.marvel.com/comics/issue/47126/infinity_2013_5",
@@ -1550,6 +1825,7 @@
         },
         {
           "id": "46928",
+          "mcId": "16943",
           "title": "Avengers (2012) #22",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/46928/avengers_2012_22",
@@ -1559,6 +1835,7 @@
         },
         {
           "id": "46930",
+          "mcId": "16940",
           "title": "Avengers (2012) #23",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/46930/avengers_2012_23",
@@ -1568,6 +1845,7 @@
         },
         {
           "id": "47127",
+          "mcId": "17404",
           "title": "Infinity (2013) #6",
           "series": "Infinity (2013)",
           "url": "https://www.marvel.com/comics/issue/47127/infinity_2013_6",
@@ -1577,6 +1855,7 @@
         },
         {
           "id": "43526",
+          "mcId": "17042",
           "title": "New Avengers (2013) #12",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43526/new_avengers_2013_12",
@@ -1591,6 +1870,7 @@
       "issues": [
         {
           "id": "48745",
+          "mcId": "17550",
           "title": "Avengers World (2014) #1",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48745/avengers_world_2014_1",
@@ -1600,6 +1880,7 @@
         },
         {
           "id": "48746",
+          "mcId": "17549",
           "title": "Avengers World (2014) #2",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48746/avengers_world_2014_2",
@@ -1609,6 +1890,7 @@
         },
         {
           "id": "48747",
+          "mcId": "17546",
           "title": "Avengers World (2014) #3",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48747/avengers_world_2014_3",
@@ -1618,6 +1900,7 @@
         },
         {
           "id": "48748",
+          "mcId": "17552",
           "title": "Avengers World (2014) #4",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48748/avengers_world_2014_4",
@@ -1627,6 +1910,7 @@
         },
         {
           "id": "48749",
+          "mcId": "17553",
           "title": "Avengers World (2014) #5",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48749/avengers_world_2014_5",
@@ -1636,6 +1920,7 @@
         },
         {
           "id": "50589",
+          "mcId": "36575",
           "title": "Avengers World (2014) #6",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50589/avengers_world_2014_6",
@@ -1645,6 +1930,7 @@
         },
         {
           "id": "50590",
+          "mcId": "36573",
           "title": "Avengers World (2014) #7",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50590/avengers_world_2014_7",
@@ -1654,6 +1940,7 @@
         },
         {
           "id": "50591",
+          "mcId": "17557",
           "title": "Avengers World (2014) #8",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50591/avengers_world_2014_8",
@@ -1663,6 +1950,7 @@
         },
         {
           "id": "50592",
+          "mcId": "17558",
           "title": "Avengers World (2014) #9",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50592/avengers_world_2014_9",
@@ -1672,6 +1960,7 @@
         },
         {
           "id": "50593",
+          "mcId": "17556",
           "title": "Avengers World (2014) #10",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50593/avengers_world_2014_10",
@@ -1681,6 +1970,7 @@
         },
         {
           "id": "50594",
+          "mcId": "17561",
           "title": "Avengers World (2014) #11",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50594/avengers_world_2014_11",
@@ -1690,6 +1980,7 @@
         },
         {
           "id": "50595",
+          "mcId": "36577",
           "title": "Avengers World (2014) #12",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50595/avengers_world_2014_12",
@@ -1699,6 +1990,7 @@
         },
         {
           "id": "50596",
+          "mcId": "17559",
           "title": "Avengers World (2014) #13",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50596/avengers_world_2014_13",
@@ -1708,6 +2000,7 @@
         },
         {
           "id": "50597",
+          "mcId": "17560",
           "title": "Avengers World (2014) #14",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50597/avengers_world_2014_14",
@@ -1717,6 +2010,7 @@
         },
         {
           "id": "46931",
+          "mcId": "16942",
           "title": "Avengers (2012) #24",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/46931/avengers_2012_24",
@@ -1726,6 +2020,7 @@
         },
         {
           "id": "43527",
+          "mcId": "17043",
           "title": "New Avengers (2013) #13",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/43527/new_avengers_2013_13",
@@ -1735,6 +2030,7 @@
         },
         {
           "id": "48784",
+          "mcId": "17048",
           "title": "New Avengers (2013) #14",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48784/new_avengers_2013_14",
@@ -1744,6 +2040,7 @@
         },
         {
           "id": "48785",
+          "mcId": "17052",
           "title": "New Avengers (2013) #15",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48785/new_avengers_2013_15",
@@ -1753,6 +2050,7 @@
         },
         {
           "id": "46933",
+          "mcId": "16945",
           "title": "Avengers (2012) #25",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/46933/avengers_2012_25",
@@ -1762,6 +2060,7 @@
         },
         {
           "id": "46934",
+          "mcId": "16948",
           "title": "Avengers (2012) #26",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/46934/avengers_2012_26",
@@ -1771,6 +2070,7 @@
         },
         {
           "id": "48381",
+          "mcId": "16946",
           "title": "Avengers (2012) #27",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48381/avengers_2012_27",
@@ -1780,6 +2080,7 @@
         },
         {
           "id": "48382",
+          "mcId": "16953",
           "title": "Avengers (2012) #28",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48382/avengers_2012_28",
@@ -1789,6 +2090,7 @@
         },
         {
           "id": "48786",
+          "mcId": "17046",
           "title": "New Avengers (2013) #16",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48786/new_avengers_2013_16",
@@ -1798,6 +2100,7 @@
         },
         {
           "id": "48787",
+          "mcId": "17047",
           "title": "New Avengers (2013) #17",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48787/new_avengers_2013_17",
@@ -1807,6 +2110,7 @@
         },
         {
           "id": "48383",
+          "mcId": "16956",
           "title": "Avengers (2012) #29",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48383/avengers_2012_29",
@@ -1816,6 +2120,7 @@
         },
         {
           "id": "48384",
+          "mcId": "16954",
           "title": "Avengers (2012) #30",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48384/avengers_2012_30",
@@ -1825,6 +2130,7 @@
         },
         {
           "id": "48385",
+          "mcId": "16955",
           "title": "Avengers (2012) #31",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48385/avengers_2012_31",
@@ -1834,6 +2140,7 @@
         },
         {
           "id": "48386",
+          "mcId": "16958",
           "title": "Avengers (2012) #32",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48386/avengers_2012_32",
@@ -1843,6 +2150,7 @@
         },
         {
           "id": "48387",
+          "mcId": "16962",
           "title": "Avengers (2012) #33",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48387/avengers_2012_33",
@@ -1852,6 +2160,7 @@
         },
         {
           "id": "48388",
+          "mcId": "16961",
           "title": "Avengers (2012) #34",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48388/avengers_2012_34",
@@ -1861,6 +2170,7 @@
         },
         {
           "id": "48788",
+          "mcId": "17058",
           "title": "New Avengers (2013) #18",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48788/new_avengers_2013_18",
@@ -1870,6 +2180,7 @@
         },
         {
           "id": "48789",
+          "mcId": "17056",
           "title": "New Avengers (2013) #19",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48789/new_avengers_2013_19",
@@ -1879,6 +2190,7 @@
         },
         {
           "id": "48790",
+          "mcId": "17059",
           "title": "New Avengers (2013) #20",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48790/new_avengers_2013_20",
@@ -1888,6 +2200,7 @@
         },
         {
           "id": "48791",
+          "mcId": "17060",
           "title": "New Avengers (2013) #21",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48791/new_avengers_2013_21",
@@ -1897,6 +2210,7 @@
         },
         {
           "id": "48792",
+          "mcId": "17061",
           "title": "New Avengers (2013) #22",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48792/new_avengers_2013_22",
@@ -1906,6 +2220,7 @@
         },
         {
           "id": "50095",
+          "mcId": "17065",
           "title": "New Avengers (2013) #23",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50095/new_avengers_2013_23",
@@ -1915,6 +2230,7 @@
         },
         {
           "id": 50583,
+          "mcId": "17948",
           "title": "New Avengers Annual (2014) #1",
           "series": "New Avengers Annual (2014)",
           "url": "https://www.marvel.com/comics/issue/50583/new_avengers_annual_2014_1",
@@ -1924,6 +2240,7 @@
         },
         {
           "id": 50951,
+          "mcId": "11827",
           "title": "Avengers (2012) #34.1",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50951/avengers_2012_34.1",
@@ -1933,6 +2250,7 @@
         },
         {
           "id": 51410,
+          "mcId": "11828",
           "title": "Avengers (2012) #34.2",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/51410/avengers_2012_34.2",
@@ -1942,6 +2260,7 @@
         },
         {
           "id": 51063,
+          "mcId": "11940",
           "title": "Avengers World (2014) #15",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/51063/avengers_world_2014_15",
@@ -1951,6 +2270,7 @@
         },
         {
           "id": 51444,
+          "mcId": "36578",
           "title": "Avengers World (2014) #16",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/51444/avengers_world_2014_16",
@@ -1965,6 +2285,7 @@
       "issues": [
         {
           "id": "48389",
+          "mcId": "16967",
           "title": "Avengers (2012) #35",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48389/avengers_2012_35",
@@ -1974,6 +2295,7 @@
         },
         {
           "id": "50096",
+          "mcId": "17067",
           "title": "New Avengers (2013) #24",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50096/new_avengers_2013_24",
@@ -1983,6 +2305,7 @@
         },
         {
           "id": "48390",
+          "mcId": "16966",
           "title": "Avengers (2012) #36",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48390/avengers_2012_36",
@@ -1992,6 +2315,7 @@
         },
         {
           "id": "50973",
+          "mcId": "11832",
           "title": "New Avengers (2013) #25",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/50973/new_avengers_2013_25",
@@ -2001,6 +2325,7 @@
         },
         {
           "id": "48391",
+          "mcId": "16971",
           "title": "Avengers (2012) #37",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48391/avengers_2012_37",
@@ -2010,6 +2335,7 @@
         },
         {
           "id": "52257",
+          "mcId": "11833",
           "title": "New Avengers (2013) #26",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/52257/new_avengers_2013_26",
@@ -2019,6 +2345,7 @@
         },
         {
           "id": "48392",
+          "mcId": "16972",
           "title": "Avengers (2012) #38",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48392/avengers_2012_38",
@@ -2028,6 +2355,7 @@
         },
         {
           "id": "52259",
+          "mcId": "11835",
           "title": "New Avengers (2013) #27",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/52259/new_avengers_2013_27",
@@ -2037,6 +2365,7 @@
         },
         {
           "id": "48393",
+          "mcId": "16968",
           "title": "Avengers (2012) #39",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48393/avengers_2012_39",
@@ -2046,6 +2375,7 @@
         },
         {
           "id": "51172",
+          "mcId": "11836",
           "title": "New Avengers (2013) #28",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/51172/new_avengers_2013_28",
@@ -2055,6 +2385,7 @@
         },
         {
           "id": "48394",
+          "mcId": "16970",
           "title": "Avengers (2012) #40",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48394/avengers_2012_40",
@@ -2064,6 +2395,7 @@
         },
         {
           "id": "52261",
+          "mcId": "11834",
           "title": "New Avengers (2013) #29",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/52261/new_avengers_2013_29",
@@ -2073,6 +2405,7 @@
         },
         {
           "id": "48395",
+          "mcId": "16974",
           "title": "Avengers (2012) #41",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48395/avengers_2012_41",
@@ -2082,6 +2415,7 @@
         },
         {
           "id": "52263",
+          "mcId": "11837",
           "title": "New Avengers (2013) #30",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/52263/new_avengers_2013_30",
@@ -2091,6 +2425,7 @@
         },
         {
           "id": "48396",
+          "mcId": "16976",
           "title": "Avengers (2012) #42",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48396/avengers_2012_42",
@@ -2100,6 +2435,7 @@
         },
         {
           "id": "52265",
+          "mcId": "11839",
           "title": "New Avengers (2013) #31",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/52265/new_avengers_2013_31",
@@ -2109,6 +2445,7 @@
         },
         {
           "id": "52266",
+          "mcId": "11840",
           "title": "New Avengers (2013) #32",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/52266/new_avengers_2013_32",
@@ -2118,6 +2455,7 @@
         },
         {
           "id": "48397",
+          "mcId": "16979",
           "title": "Avengers (2012) #43",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48397/avengers_2012_43",
@@ -2127,6 +2465,7 @@
         },
         {
           "id": "52267",
+          "mcId": "11838",
           "title": "New Avengers (2013) #33",
           "series": "New Avengers (2013 - 2015)",
           "url": "https://www.marvel.com/comics/issue/52267/new_avengers_2013_33",
@@ -2136,6 +2475,7 @@
         },
         {
           "id": "48398",
+          "mcId": "16975",
           "title": "Avengers (2012) #44",
           "series": "Avengers (2012 - 2015)",
           "url": "https://www.marvel.com/comics/issue/48398/avengers_2012_44",
@@ -2145,6 +2485,7 @@
         },
         {
           "id": 51445,
+          "mcId": "36579",
           "title": "Avengers World (2014) #17",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/51445/avengers_world_2014_17",
@@ -2154,6 +2495,7 @@
         },
         {
           "id": 51446,
+          "mcId": "11941",
           "title": "Avengers World (2014) #18",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/51446/avengers_world_2014_18",
@@ -2163,6 +2505,7 @@
         },
         {
           "id": 51447,
+          "mcId": "11942",
           "title": "Avengers World (2014) #19",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/51447/avengers_world_2014_19",
@@ -2172,6 +2515,7 @@
         },
         {
           "id": 51448,
+          "mcId": "36580",
           "title": "Avengers World (2014) #20",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/51448/avengers_world_2014_20",
@@ -2181,6 +2525,7 @@
         },
         {
           "id": 51449,
+          "mcId": "11943",
           "title": "Avengers World (2014) #21",
           "series": "Avengers World (2014 - 2015)",
           "url": "https://www.marvel.com/comics/issue/51449/avengers_world_2014_21",
@@ -2195,6 +2540,7 @@
       "issues": [
         {
           "id": "52986",
+          "mcId": "12467",
           "title": "Free Comic Book Day 2015 (Secret Wars) #0",
           "series": "Free Comic Book Day (2015)",
           "url": "https://www.marvel.com/comics/issue/52986/free_comic_book_day_2015_0_2015",
@@ -2204,6 +2550,7 @@
         },
         {
           "id": "52447",
+          "mcId": "12474",
           "title": "Secret Wars (2015) #1",
           "series": "Secret Wars (2015 - 2016)",
           "url": "https://www.marvel.com/comics/issue/52447/secret_wars_2015_1",
@@ -2213,6 +2560,7 @@
         },
         {
           "id": "52450",
+          "mcId": "12475",
           "title": "Secret Wars (2015) #2",
           "series": "Secret Wars (2015 - 2016)",
           "url": "https://www.marvel.com/comics/issue/52450/secret_wars_2015_2",
@@ -2222,6 +2570,7 @@
         },
         {
           "id": "52451",
+          "mcId": "12472",
           "title": "Secret Wars (2015) #3",
           "series": "Secret Wars (2015 - 2016)",
           "url": "https://www.marvel.com/comics/issue/52451/secret_wars_2015_3",
@@ -2231,6 +2580,7 @@
         },
         {
           "id": "52452",
+          "mcId": "12480",
           "title": "Secret Wars (2015) #4",
           "series": "Secret Wars (2015 - 2016)",
           "url": "https://www.marvel.com/comics/issue/52452/secret_wars_2015_4",
@@ -2240,6 +2590,7 @@
         },
         {
           "id": "52453",
+          "mcId": "12482",
           "title": "Secret Wars (2015) #5",
           "series": "Secret Wars (2015 - 2016)",
           "url": "https://www.marvel.com/comics/issue/52453/secret_wars_2015_5",
@@ -2249,6 +2600,7 @@
         },
         {
           "id": "52454",
+          "mcId": "12483",
           "title": "Secret Wars (2015) #6",
           "series": "Secret Wars (2015 - 2016)",
           "url": "https://www.marvel.com/comics/issue/52454/secret_wars_2015_6",
@@ -2258,6 +2610,7 @@
         },
         {
           "id": "52455",
+          "mcId": "12486",
           "title": "Secret Wars (2015) #7",
           "series": "Secret Wars (2015 - 2016)",
           "url": "https://www.marvel.com/comics/issue/52455/secret_wars_2015_7",
@@ -2267,6 +2620,7 @@
         },
         {
           "id": "52456",
+          "mcId": "12488",
           "title": "Secret Wars (2015) #8",
           "series": "Secret Wars (2015 - 2016)",
           "url": "https://www.marvel.com/comics/issue/52456/secret_wars_2015_8",
@@ -2276,6 +2630,7 @@
         },
         {
           "id": "57620",
+          "mcId": "12485",
           "title": "Secret Wars (2015) #9",
           "series": "Secret Wars (2015 - 2016)",
           "url": "https://www.marvel.com/comics/issue/57620/secret_wars_2015_9",

@@ -918,7 +918,7 @@
   <div class="progress-track">
     <div id="global-bar"></div>
   </div>
-  <div id="progress-text"><span id="read-count">0</span> / 254 read</div>
+  <div id="progress-text"><span id="read-count">0</span> / <span id="total-count">258</span> read</div>
   <div class="divider-v"></div>
   <div class="zoom-control">
     <span class="zoom-icon">⊖</span>
@@ -975,28 +975,41 @@ try { state = JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); } catch(e) {}
 let currentUser = null;
 let syncTimeout = null;
 
-const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+// iPadOS 13+ reports itself as a Mac, so also treat a touch-capable "Mac" as iOS.
+const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/i.test(navigator.userAgent);
+const isMobile = isIOS || isAndroid;
 
-function openComicLink(webUrl, issueId, event) {
-  event.stopPropagation();
-  event.preventDefault();
-  if (isIOS && issueId) {
-    const deepLink = `marvelunlimited://comics/issue/${issueId}`;
-    let appOpened = false;
-    const onBlur = () => { appOpened = true; };
-    window.addEventListener('blur', onBlur, { once: true });
-    window.location = deepLink;
-    setTimeout(() => {
-      window.removeEventListener('blur', onBlur);
-      if (!appOpened) window.open(webUrl, '_blank');
-    }, 1500);
-  } else if (isAndroid && issueId) {
-    // Intent URL: opens app if installed, falls back to web URL automatically
-    window.location = `intent://comics/issue/${issueId}#Intent;scheme=marvelunlimited;package=com.marvel.unlimited;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
-  } else {
-    window.open(webUrl, '_blank');
+// Links into the Marvel Comics app (WEBTOON, Nov 2026), which replaced Marvel Unlimited.
+// See README "Comic links" for where these formats come from.
+//   mcId: the issue's ID in the Marvel Comics app (different from the old marvel.com / Unlimited ID).
+//   Web page:  https://www.marvelcomicsapp.com/issues/<mcId>
+//   App:       marvelcomicsapp://issueHome?issueId=<mcId>
+//   Phones:    the app's OneLink (goto.marvelcomicsapp.com/w9za), which the app claims as a
+//              universal link on iOS and a verified App Link on Android. Without the app installed,
+//              it falls back to the web page.
+const MC_WEB = 'https://www.marvelcomicsapp.com';
+const MC_ONELINK = 'https://goto.marvelcomicsapp.com/w9za';
+
+function comicLink(issue) {
+  if (!issue.mcId) {
+    // Not mapped yet: the Marvel Comics site resolves old Unlimited IDs itself.
+    return { href: `${MC_WEB}/mu/issues/${issue.id}`, title: 'Open on Marvel Comics (web)', app: false };
   }
+  const web = `${MC_WEB}/issues/${issue.mcId}`;
+  if (!isMobile) return { href: web, title: 'Open on Marvel Comics (web)', app: false };
+  const appUrl = `marvelcomicsapp://issueHome?issueId=${issue.mcId}`;
+  const p = new URLSearchParams({
+    af_dp: appUrl,
+    deep_link_value: appUrl,
+    issueId: String(issue.mcId),
+    af_force_deeplink: 'true',
+    af_web_dp: web,
+    af_ios_url: web,
+    af_android_url: web,
+  });
+  return { href: `${MC_ONELINK}?${p}`, title: 'Open in the Marvel Comics app', app: true };
 }
 
 function save() {
@@ -1272,15 +1285,17 @@ function render() {
 
       const st = shortTitle(issue.title);
 
-      const issueId = issue.url.match(/\/issue\/(\d+)\//)?.[1] || '';
+      const link = comicLink(issue);
+      // Phones open the app link in the same tab (universal links / App Links work best that way).
+      const linkTarget = link.app ? '' : ' target="_blank"';
       card.innerHTML = `
         <div class="cover-wrap">
           <img src="${issue.cover}" alt="${issue.title.replace(/"/g, '&quot;')}" loading="lazy"
                onerror="this.style.visibility='hidden'">
           <div class="read-overlay"><span class="check-icon">✓</span></div>
-          <a class="ext-link" href="${issue.url}" target="_blank" rel="noopener"
-             onclick="openComicLink('${issue.url}', '${issueId}', event)"
-             title="${(isIOS || isAndroid) ? 'Open in Marvel Unlimited' : 'Open on Marvel.com'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          <a class="ext-link" href="${link.href.replace(/&/g, '&amp;')}"${linkTarget} rel="noopener"
+             onclick="event.stopPropagation()"
+             title="${link.title}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
           ${issue.optional ? '<span class="opt-badge">OPT</span>' : ''}${issue.note ? `<span class="note-badge">${issue.note}</span>` : ''}
         </div>
         <div class="card-info"><span class="card-title">${st}</span>${issue.releaseDate ? `<span class="card-date">${issue.releaseDate}</span>` : ''}</div>
@@ -1339,6 +1354,8 @@ fetch('hickman-reading-list.json')
   .then(data => {
     DATA = data;
     TOTAL = DATA.arcs.reduce((s, a) => s + a.issues.length, 0);
+    document.getElementById('total-count').textContent = TOTAL;
+    document.getElementById('sc-total').textContent = TOTAL;
     render();
     // Restore collapsed sections
     const collapsedState = JSON.parse(localStorage.getItem('hickman-collapsed') || '{}');
@@ -1376,7 +1393,7 @@ fetch('hickman-reading-list.json')
     <h2 class="sc-title">Everything<br>Lives.</h2>
     <p class="sc-body">
       And you witnessed all of it.<br>
-      254 issues. Nine arcs. One saga. Complete.
+      <span id="sc-total">258</span> issues. Nine arcs. One saga. Complete.
     </p>
     <blockquote class="sc-quote">
       "Everything dies. You. Me. Everyone on this planet. Our sun.<br>

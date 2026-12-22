@@ -1,6 +1,6 @@
 # Secret Wars Reading Guide
 
-An interactive digital reading guide and progress tracker for Jonathan Hickman's complete Secret Wars saga — 254 issues across nine story arcs, from S.H.I.E.L.D. (2010) to Secret Wars (2015).
+An interactive digital reading guide and progress tracker for Jonathan Hickman's complete Secret Wars saga — 258 issues across nine story arcs, from S.H.I.E.L.D. (2010) to Secret Wars (2015).
 
 **Live site:** https://walterdlee.github.io/secret-wars-reading-guide/
 
@@ -8,11 +8,58 @@ An interactive digital reading guide and progress tracker for Jonathan Hickman's
 
 ## What is this?
 
-This site lets you track your reading progress through Hickman's Marvel run issue by issue. Each issue includes cover art, a link to read it on Marvel Unlimited, and release date metadata. Mark issues as you finish them, track your progress arc by arc, and work your way through all nine story arcs in the correct reading order.
+This site lets you track your reading progress through Hickman's Marvel run issue by issue. Each issue includes cover art, a link to read it in the Marvel Comics app (formerly Marvel Unlimited), and release date metadata. Mark issues as you finish them, track your progress arc by arc, and work your way through all nine story arcs in the correct reading order.
 
-On iOS and Android, comic links open directly in the Marvel Unlimited app if it's installed, with automatic fallback to the web if not.
+On iOS and Android, comic links open the issue directly in the Marvel Comics app if it's installed, and fall back to the issue's page on marvelcomicsapp.com if not.
 
 Sign in with Google to sync your progress across devices — your reading state is saved to the cloud and merged automatically on any device you sign in to. Without an account, progress is stored locally in your browser as before.
+
+---
+
+## Comic links
+
+Marvel Unlimited was replaced on November 16, 2026 by the **Marvel Comics** app, built and run by WEBTOON (iOS App Store id `6818062526`, Android package `com.webtoon.marvelcomics`). The new app uses its own issue IDs, so each issue in `hickman-reading-list.json` now has two:
+
+- `id` / `url`: the original marvel.com (Marvel Unlimited) ID, kept unchanged. Progress is still saved under this ID, so nobody loses their checkmarks.
+- `mcId`: the issue's ID in the Marvel Comics app.
+
+Each `mcId` was found by opening `https://www.marvelcomicsapp.com/mu/issues/<id>`, the new site's own redirect for old Marvel Unlimited IDs, and recording which `/issues/<mcId>` page it landed on. Every match was checked against the issue title. `tools/add_mc_ids.py` merges that mapping into the JSON.
+
+What each link opens:
+
+| Where | Link |
+|---|---|
+| Desktop | `https://www.marvelcomicsapp.com/issues/<mcId>` (the issue's web page) |
+| iPhone, iPad, Android | `https://goto.marvelcomicsapp.com/w9za?af_dp=marvelcomicsapp://issueHome?issueId=<mcId>&...`, with the same web page as the fallback |
+| Issue with no `mcId` | `https://www.marvelcomicsapp.com/mu/issues/<id>`, which redirects to the right issue |
+
+Where these formats come from. Marvel does not document them; they are read from the app's own public files:
+
+- `goto.marvelcomicsapp.com` is the app's AppsFlyer OneLink domain. Its `/.well-known/apple-app-site-association` claims `/w9za/*` for the iOS app, so iOS opens it as a universal link. Google's Digital Asset Links API lists the same host as a verified App Link for `com.webtoon.marvelcomics`.
+- `marvelcomicsapp://issueHome?issueId=<mcId>` is the in-app address that marvelcomicsapp.com itself puts in its "open in app" links (the `af_dp` / `deep_link_value` parameters in its web bundle). There is also `marvelcomicsapp://viewer?issueId=<mcId>`, which goes straight to the reader.
+- The `af_web_dp`, `af_ios_url` and `af_android_url` parameters are AppsFlyer's standard OneLink parameters: if the app is not installed, the link goes to the web page.
+
+If the app ever changes these formats, only `comicLink()` in `reading-list.html` needs editing.
+
+## Tie-ins added (December 2026)
+
+The v3 guide image lists 248 issues, all of which were already here (plus Fantastic Four #605.1). The old "254" count on the site never matched the data. Ten issues were added, all from Marvel's own Hickman collections (Avengers by Jonathan Hickman Omnibus Vol. 1, Complete Collections Vols. 1-2, the Infinity trade paperback). Credits were checked on each issue's page in the Marvel Comics app (`tools/add_tie_ins.py`):
+
+| Issue | Writer | Where it goes | Optional |
+|---|---|---|---|
+| Free Comic Book Day 2013 (Infinity) #1 | Hickman (art: Jim Cheung) | Start of Infinity: the event's prologue | No |
+| Infinity: Against the Tide Infinite Comic #1-2 | Jason Latour | After Infinity #1 and #2, released the same days | Yes |
+| Astonishing Tales: Mojoworld #1-6 (digital, 2008-09) | Hickman (art: Nick Pitarra) | Start of Avengers World: Cannonball and Sunspot before they join | Yes, Hickman bonus |
+| Shang-Chi: Master of Kung Fu (2009) #1 | Anthology; Hickman wrote one of its four stories | Before Avengers (2012) #6 | Yes, Hickman story only |
+
+Deliberately left out: the 31 non-Hickman Infinity tie-ins in Marvel's "Infinity: The Complete Event" guide (Captain Marvel, Thunderbolts, Infinity: The Hunt and more), the Secret Wars Battleworld tie-ins (Hickman wrote none of them), and background events (Original Sin, AXIS).
+
+## Reading order: series by series or interwoven?
+
+Read the arcs in order, one block at a time, and inside each block follow the list exactly. Several fan guides and Marvel's own guides agree on this:
+
+- Where titles ran together and cross over, the list already weaves them issue by issue: Fantastic Four #600-611 with FF #12-23, Avengers with New Avengers, Infinity with both, and Time Runs Out. That matches Marvel's official "Infinity: The Complete Event" and "Avengers: Time Runs Out" guides in the app.
+- S.H.I.E.L.D., Secret Warriors, Fantastic Four and the Ultimate books came out at overlapping times but tell separate stories. No guide interleaves them issue by issue. Marvel's "Reading Guide: Jonathan Hickman" lists them series by series, in launch order: Secret Warriors, Fantastic Four, S.H.I.E.L.D., FF, then Avengers. This list puts S.H.I.E.L.D. first, as the v3 guide does. Starting with Secret Warriors instead is equally valid.
 
 ---
 
