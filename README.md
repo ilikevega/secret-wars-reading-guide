@@ -63,6 +63,7 @@ Sign-in uses Supabase with Google accounts. Until it is set up, sign-in is hidde
    - `SUPABASE_KEY`: the **publishable** key (`sb_publishable_...`), which is meant to be public in browser code. Never use the secret key here.
 
    Then redeploy (re-run the last "Deploy to GitHub Pages" run, or push to `main`). The deploy step writes both values into the pages.
+5. **Google's own sign-in button.** [`google-signin.js`](google-signin.js) replaces the Sign In buttons with Google's button and signs in with `signInWithIdToken`. With Supabase's redirect flow, Google's page says "Sign in to `<project>.supabase.co`", which looks untrustworthy. With this button, Google hands the sign-in straight to the site. Put your Google **Web client ID** in `GOOGLE_CLIENT_ID` at the top of that file (client IDs are public). If Google's script can't load, the old button and redirect flow still work.
 
 Sources: Supabase's [Sign in with Google](https://supabase.com/docs/guides/auth/social-login/auth-google), [API keys](https://supabase.com/docs/guides/api/api-keys) and [Redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls) docs.
 
