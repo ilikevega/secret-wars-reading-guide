@@ -3,30 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Secret Wars">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <title>Jonathan Hickman's Secret Wars Saga — Complete Reading List</title>
   <style>
-    /* Native-style reading list with cards (December 2026 redesign).
+    /* Native-style reading list with cards.
        Phones: "Up next" home screen and one arc at a time; the arc title opens a menu of all arcs.
        iPad and desktop (900px+): the arcs stay in a sidebar on the left.
-       Issue card: cover, series, issue number, release date, place in the arc, read checkbox, open in app.
-       Arc card: next covers, name, years, issues left, progress. */
+       Follows the device's light or dark setting. */
     :root {
-      --bg: #000;
-      --raise: #1c1c1e;
-      --raise2: #2c2c2e;
+      color-scheme: dark;
+      --bg: #000; --bar: rgba(0, 0, 0, 0.86);
+      --raise: #1c1c1e; --raise2: #2c2c2e;
       --card: linear-gradient(180deg, #202023, #18181a);
+      --card-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
       --hair: rgba(255, 255, 255, 0.07);
       --menu: rgba(40, 40, 44, 0.96);
-      --text: #fff;
-      --dim: #98989f;
-      --sep: #38383a;
-      --danger: #ff453a;
-      --c: #7d93b2;
-      --on-c: #000;
+      --text: #fff; --dim: #98989f; --sep: #38383a;
+      --track: #2e2e31; --ctl: #5a5a5e; --ring: #48484a;
+      --seg-on: #48484a; --seg-on-fg: #fff;
+      --quiet-bg: #3a3a3c; --quiet-fg: #e5e5ea;
+      --danger: #ff453a; --link: #0a84ff;
+      --dock: rgba(44, 44, 48, 0.84); --dock-edge: rgba(255, 255, 255, 0.1);
+      --ink-with: #fff; --ink-amt: 68%;
+      --c: #7d93b2; --on-c: #000;
       --sidebar: 300px;
     }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #f2f2f7; --bar: rgba(242, 242, 247, 0.86);
+        --raise: #fff; --raise2: #e5e5ea;
+        --card: linear-gradient(#fff, #fff);
+        --card-edge: 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+        --hair: rgba(0, 0, 0, 0.08);
+        --menu: rgba(250, 250, 252, 0.97);
+        --text: #000; --dim: #6c6c70; --sep: #c6c6c8;
+        --track: #e5e5ea; --ctl: #8e8e93; --ring: #d1d1d6;
+        --seg-on: #fff; --seg-on-fg: #000;
+        --quiet-bg: #e5e5ea; --quiet-fg: #3a3a3c;
+        --danger: #d70015; --link: #0040dd;
+        --dock: rgba(252, 252, 254, 0.9); --dock-edge: rgba(0, 0, 0, 0.1);
+        --ink-with: #000; --ink-amt: 62%;
+      }
+    }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0; background: var(--bg); color: var(--text);
@@ -36,55 +65,61 @@
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
     a { color: inherit; }
     img { display: block; }
-    :focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
+    :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 6px; }
+    /* --ink is the arc colour adjusted to read as text or an icon on the current background. */
+    html, .icard, .acard, .dock { --ink: color-mix(in srgb, var(--c) var(--ink-amt), var(--ink-with)); }
 
     /* ---------- layout ---------- */
     #sidebar { display: none; }
-    #main { min-height: 100vh; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+    #main { min-height: 100vh; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
     .content { max-width: 1120px; }
 
     /* ---------- top bar ---------- */
     .topbar {
       position: sticky; top: 0; z-index: 20; min-height: 44px;
       padding: env(safe-area-inset-top) 8px 4px max(8px, env(safe-area-inset-left));
-      background: rgba(0, 0, 0, 0.86); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px);
+      background: var(--bar); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .navbtn { min-width: 44px; height: 44px; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; color: var(--ink); font-size: 17px; text-decoration: none; }
     .navbtn.plain { color: var(--text); font-weight: 600; }
-    #account { display: flex; align-items: center; gap: 6px; }
+    #account { display: flex; align-items: center; gap: 2px; }
     .iconbtn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; color: var(--text); }
-    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #3a3a3c; display: grid; place-items: center; font-size: 14px; font-weight: 600; color: #fff; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--quiet-bg); display: grid; place-items: center; font-size: 14px; font-weight: 600; color: var(--quiet-fg); }
 
     /* ---------- titles ---------- */
     .large { font-weight: 700; font-size: 34px; letter-spacing: -0.01em; line-height: 1.12; margin: 4px 16px 2px; }
     .titlebtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; }
     .titlebtn svg { color: var(--ink); margin-top: 4px; flex: none; transition: transform 0.15s; }
     .titlebtn[aria-expanded="true"] svg { transform: rotate(180deg); }
-    .sub { color: var(--dim); margin: 0 16px 10px; font-size: 15px; }
+    .sub { color: var(--dim); margin: 0 16px 12px; font-size: 15px; }
     .sectionlabel { color: var(--dim); font-size: 13px; margin: 28px 20px 8px; }
-    .arcbar { margin: 0 16px 14px; max-width: 420px; }
 
     /* ---------- shared card parts ---------- */
-    /* --ink is the arc colour lightened enough to read as text or an icon on a dark card. */
-    #main, .icard, .acard, .hero { --ink: color-mix(in srgb, var(--c) 68%, #fff); }
     .accent { width: 28px; height: 3px; border-radius: 2px; background: var(--c); margin: 2px 0 8px; }
     .meta { display: flex; align-items: center; gap: 6px; color: var(--dim); font-size: 14px; margin-top: 6px; }
     .meta svg { flex: none; }
-    .pbar { height: 4px; border-radius: 2px; background: #2e2e31; overflow: hidden; }
-    .pbar i { display: block; height: 100%; width: var(--p, 0%); border-radius: 2px; background: #6b6b70; }
+    .pbar { height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; }
+    .pbar i { display: block; height: 100%; width: var(--p, 0%); border-radius: 2px; background: var(--c); }
     .pos { color: var(--dim); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .pos b { color: var(--text); font-weight: 600; }
-    .ribbons { position: absolute; top: 12px; right: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; }
+    .ribbons { position: absolute; z-index: 1; top: 12px; right: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; }
     .ribbon { height: 24px; padding: 0 10px 0 17px; display: flex; align-items: center; font-size: 12px; font-weight: 700;
               clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); background: var(--c); color: var(--on-c); }
-    .ribbon.quiet { background: #3a3a3c; color: #e5e5ea; }
+    .ribbon.quiet { background: var(--quiet-bg); color: var(--quiet-fg); }
 
     /* ---------- issue cards ---------- */
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; margin: 0 16px; }
-    .icard { position: relative; background: var(--card); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; display: flex; flex-direction: column; }
+    .icard { position: relative; display: flex; border-radius: 16px; overflow: hidden; touch-action: pan-y; scroll-margin: 110px 0; }
+    .icard .face { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--card); border-radius: 16px; box-shadow: var(--card-edge); }
+    /* Shown underneath while you swipe a card to the right. */
+    .icard .under { position: absolute; inset: 0; border-radius: 16px; visibility: hidden; background: var(--quiet-bg); color: var(--quiet-fg);
+                    display: flex; align-items: center; gap: 8px; padding-left: 22px; font-weight: 600; font-size: 15px; }
+    .icard.swiping .under { visibility: visible; }
+    .icard.armed .under { background: var(--c); color: var(--on-c); }
     .icard .top { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding: 14px 14px 12px; text-decoration: none; flex: 1; }
-    .icard .cv { width: 76px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; background: var(--raise2); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); }
+    .icard .cv { width: 76px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; background: var(--raise2); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+    .icard .arcname { color: var(--ink); font-size: 13px; font-weight: 600; margin-bottom: 1px; }
     .icard .series { font-size: 16px; font-weight: 600; line-height: 1.2; }
     .icard.opt .series, .icard.is-next .series { padding-right: 70px; }
     .icard .yr { color: var(--dim); font-weight: 400; }
@@ -93,27 +128,30 @@
     .icard .note { color: var(--dim); font-size: 13px; margin-top: 3px; }
     .icard .ribbon.next { display: none; }
     .icard.is-next .ribbon.next { display: flex; }
-    .icard .bottom { display: grid; grid-template-columns: auto 1fr auto 44px; align-items: center; gap: 10px; border-top: 1px solid var(--hair); padding: 2px 4px 2px 8px; min-height: 48px; }
-    .markbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; font-size: 15px; color: var(--dim); min-width: 104px; }
-    .box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #5a5a5e; display: grid; place-items: center; flex: none; }
+    .icard .bottom { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--hair); padding: 2px 8px; min-height: 48px; }
+    .grow { flex: 1; }
+    .markbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; font-size: 15px; color: var(--dim); white-space: nowrap; }
+    .box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--ctl); display: grid; place-items: center; flex: none; }
     .box svg { display: none; color: var(--on-c); }
     .read .box { background: var(--c); border-color: var(--c); }
     .read .box svg { display: block; }
     .read .markbtn { color: var(--text); }
-    .read .pbar i { background: var(--c); }
-    .icard.read .cv { filter: saturate(0.35) brightness(0.6); }
-    .icard.read .series, .icard.read .num { color: #8e8e93; }
+    .icard.read .cv { filter: saturate(0.3) opacity(0.5); }
+    .icard.read .series, .icard.read .num { color: var(--dim); }
     .icard.read .accent { opacity: 0.45; }
-    .open { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); border-radius: 10px; }
+    .openbtn { height: 36px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; text-decoration: none;
+               background: color-mix(in srgb, var(--c) 22%, var(--raise2)); color: var(--ink); }
+    .read .openbtn { background: var(--raise2); color: var(--dim); }
+    .icard.flash .face { outline: 2px solid var(--c); outline-offset: -2px; }
 
     /* ---------- arc cards ---------- */
     .arcgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; margin: 0 16px; }
-    .acard { position: relative; display: block; background: var(--card); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; text-decoration: none; }
+    .acard { position: relative; display: block; background: var(--card); border-radius: 16px; box-shadow: var(--card-edge); overflow: hidden; text-decoration: none; }
     .acard .head { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; padding: 14px 14px 12px; }
     .acard .name { font-size: 19px; font-weight: 700; line-height: 1.15; }
     .acard.tagged .name { padding-right: 70px; }
     .stack { display: flex; height: 66px; }
-    .stack img { width: 44px; height: 66px; object-fit: cover; border-radius: 5px; background: var(--raise2); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55); }
+    .stack img { width: 44px; height: 66px; object-fit: cover; border-radius: 5px; background: var(--raise2); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
     .stack img + img { margin-left: -24px; }
     .stack img:nth-child(1) { z-index: 3; }
     .stack img:nth-child(2) { z-index: 2; filter: brightness(0.75); }
@@ -122,63 +160,93 @@
     .acard .left { display: inline-flex; align-items: center; gap: 7px; color: var(--dim); font-size: 14px; min-width: 76px; }
     .acard .left b { color: var(--text); font-weight: 600; }
     .acard .left svg { color: var(--ink); }
-    .acard .pbar i { background: var(--c); }
 
-    /* ---------- Up next: one card lit by its own cover ---------- */
-    .hero { position: relative; isolation: isolate; margin: 0 16px; max-width: 620px; border-radius: 22px; overflow: hidden; padding: 18px; background: #131315; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+    /* ---------- cover-lit cards: Up next, and the top of each arc. Always dark, whatever the theme. ---------- */
+    .hero, .banner {
+      position: relative; isolation: isolate; overflow: hidden; margin: 0 16px; border-radius: 22px; background: #131315;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+      color: #fff; --text: #fff; --dim: rgba(255, 255, 255, 0.72); --track: rgba(255, 255, 255, 0.18);
+      --ink: color-mix(in srgb, var(--c) 68%, #fff);
+    }
+    .hero::after, .banner::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(12, 12, 14, 0.3), rgba(12, 12, 14, 0.86) 72%); }
+    .hero { max-width: 620px; padding: 18px; }
     .hero .glow { position: absolute; z-index: -2; inset: -30%; width: 160%; height: 160%; object-fit: cover; filter: blur(42px) saturate(1.6); opacity: 0.6; }
-    .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(12, 12, 14, 0.3), rgba(12, 12, 14, 0.86) 72%); }
     .hero .feature { display: grid; grid-template-columns: 124px 1fr; gap: 16px; text-decoration: none; }
-    .hero .feature img { width: 124px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--raise2); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6); }
+    .hero .feature img { width: 124px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: #2c2c2e; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6); }
     .hero .arcname { color: var(--ink); font-size: 15px; font-weight: 600; }
     .hero .series { font-size: 21px; font-weight: 700; line-height: 1.15; margin-top: 2px; }
     .hero .num { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .hero .num small { font-size: 0.55em; font-weight: 700; color: rgba(255, 255, 255, 0.6); margin-right: 2px; }
-    .hero .meta { color: rgba(255, 255, 255, 0.72); }
     .hero .place { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 16px; }
-    .hero .place .pbar { background: rgba(255, 255, 255, 0.16); }
-    .hero .place .pbar i { background: var(--c); }
-    .hero .place .pos { color: rgba(255, 255, 255, 0.72); }
     .acts { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
     @media (min-width: 460px) { .acts { grid-template-columns: 1.5fr 1fr; } }
     .btn { height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 600; font-size: 16px; text-decoration: none; text-align: center; padding: 0 10px; }
     .btn.primary { background: #fff; color: #000; }
     .btn.tinted { background: rgba(255, 255, 255, 0.14); color: #fff; }
-    .btn:active, .open:active, .markbtn:active { opacity: 0.6; }
+    .dialog .btn.tinted { background: var(--raise2); color: var(--text); }
+    .btn:active, .openbtn:active, .markbtn:active, .go:active { opacity: 0.6; }
     .done-note { margin: 0; }
 
-    /* ---------- arc screen toolbar ---------- */
-    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 16px 12px; }
-    .seg { display: inline-flex; background: var(--raise); border-radius: 9px; padding: 2px; }
-    .seg button { height: 32px; padding: 0 14px; border-radius: 7px; color: var(--dim); font-size: 15px; font-weight: 600; }
-    .seg button[aria-pressed="true"] { background: #48484a; color: #fff; }
-    .textbtn { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: none; }
+    .banner { max-width: 760px; padding: 12px 16px 16px; }
+    .banner .bg { position: absolute; z-index: -2; inset: -25%; display: flex; filter: blur(28px) saturate(1.5); opacity: 0.7; }
+    .banner .bg img { flex: 1; min-width: 0; height: 100%; object-fit: cover; }
+    .banner .large { margin: 0 44px 0 0; }
+    .banner .blurb { margin: 2px 0 12px; font-size: 15px; line-height: 1.4; color: rgba(255, 255, 255, 0.86); max-width: 46ch; }
+    .banner .sub { margin: 0 0 8px; }
+    .banner .pbar { height: 6px; border-radius: 3px; }
+    .banner .pace { margin: 8px 0 0; font-size: 14px; color: var(--dim); }
+    .arcmore { position: absolute; top: 8px; right: 6px; color: #fff; }
+
+    /* ---------- filters ---------- */
+    .filters { display: flex; align-items: center; gap: 8px; margin: 10px 16px; min-height: 44px; }
+    .seg { display: inline-flex; background: var(--track); border-radius: 9px; padding: 2px; }
+    .seg button, .chip { height: 32px; padding: 0 12px; border-radius: 7px; color: var(--dim); font-size: 15px; font-weight: 600; white-space: nowrap; }
+    .chip { height: 36px; border-radius: 9px; background: var(--track); display: inline-flex; align-items: center; }
+    .seg button[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-fg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+    .textbtn { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .jump { margin-left: auto; font-size: 15px; }
+    .empty { color: var(--dim); margin: 18px 16px; font-size: 15px; }
+    .more { margin: 14px 16px; }
 
     /* ---------- cover view ---------- */
     .covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 12px; margin: 0 16px; }
-    .cover { position: relative; }
+    .cover { position: relative; scroll-margin: 110px 0; }
     .cover a { display: block; border-radius: 8px; overflow: hidden; }
     .cover img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--raise2); }
-    .cover.read img { filter: saturate(0.35) brightness(0.55); }
+    .cover.read img { filter: saturate(0.3) opacity(0.5); }
     .cover .chk { position: absolute; top: 0; left: 0; width: 44px; height: 44px; display: grid; place-items: center; }
     .cover .box { background: rgba(0, 0, 0, 0.55); border-color: rgba(255, 255, 255, 0.85); }
     .cover.read .box { background: var(--c); border-color: var(--c); }
     .cover .t { font-size: 14px; font-weight: 500; margin-top: 6px; line-height: 1.2; }
     .cover .d { font-size: 13px; color: var(--dim); }
 
-    .more { margin: 14px 16px; }
+    /* ---------- search ---------- */
+    .searchlink, .searchbox { display: flex; align-items: center; gap: 8px; margin: 0 16px 14px; max-width: 620px; height: 40px; padding: 0 12px; border-radius: 11px; background: var(--track); color: var(--dim); text-decoration: none; font-size: 16px; }
+    .searchbox input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: 17px; }
+    .searchbox:focus-within { box-shadow: 0 0 0 2px var(--link); }
+
+    /* ---------- Up next bar, docked at the bottom of arc and search screens ---------- */
+    .dock { position: sticky; z-index: 15; bottom: calc(12px + env(safe-area-inset-bottom)); margin: 18px 10px 0; max-width: 480px; border-radius: 18px;
+            background: var(--dock); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--dock-edge);
+            display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 8px 10px; }
+    .dock .where { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; text-decoration: none; min-width: 0; }
+    .dock img { width: 38px; height: 57px; object-fit: cover; border-radius: 5px; background: var(--raise2); }
+    .dock small { display: block; color: var(--dim); font-size: 13px; }
+    .dock b { display: block; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dock .go { height: 40px; padding: 0 16px; border-radius: 11px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 
     /* ---------- sidebar rings ---------- */
     .ring { --p: 0; width: 24px; height: 24px; border-radius: 50%; flex: none;
-            background: conic-gradient(var(--rc) calc(var(--p) * 1%), #48484a 0); display: grid; place-items: center; }
+            background: conic-gradient(var(--rc) calc(var(--p) * 1%), var(--ring) 0); display: grid; place-items: center; }
     .ring::after { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--ringbg, var(--raise)); }
     .n { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 15px; }
 
-    /* ---------- pull-down menu (arcs, account) ---------- */
+    /* ---------- pull-down menu (arcs, account, arc options) ---------- */
     .scrim { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.25); }
     .menu { position: fixed; z-index: 31; width: min(330px, calc(100vw - 32px)); border-radius: 14px; overflow: hidden;
             background: var(--menu); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55); --ringbg: #28282c; max-height: calc(100vh - 120px); overflow-y: auto; }
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4); --ringbg: transparent; max-height: calc(100vh - 120px); overflow-y: auto; }
     .menu .item { display: grid; grid-template-columns: 22px 1fr auto 24px; gap: 10px; align-items: center; width: 100%; min-height: 46px; padding: 0 14px; position: relative; text-decoration: none; }
     .menu .item + .item::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--sep); }
     .menu .item .tick { visibility: hidden; }
@@ -187,6 +255,7 @@
     .menu .simple { grid-template-columns: 1fr auto; }
     .menu .danger { color: var(--danger); }
     .menu .info { color: var(--dim); font-size: 13px; padding: 10px 14px; }
+    .menu .ring::after { background: var(--menu); }
 
     /* ---------- dialogs ---------- */
     .dialog-wrap { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55); padding: 24px; }
@@ -194,7 +263,7 @@
     .dialog h3 { margin: 20px 16px 4px; font-size: 17px; }
     .dialog p { margin: 0 16px 18px; color: var(--dim); font-size: 15px; }
     .dialog .actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--sep); }
-    .dialog .actions button { height: 48px; text-align: center; color: #0a84ff; }
+    .dialog .actions button { height: 48px; text-align: center; color: var(--link); }
     .dialog .actions button + button { border-left: 1px solid var(--sep); }
     .dialog .actions .danger { color: var(--danger); font-weight: 600; }
     .finale .dialog { width: min(420px, 100%); text-align: left; padding: 24px 22px 8px; }
@@ -216,7 +285,7 @@
       #sidebar .label { color: var(--dim); font-size: 13px; margin: 14px 20px 6px; }
       #sidebar .navitem { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; min-height: 44px;
                           margin: 0 10px; padding: 0 10px; border-radius: 10px; text-decoration: none; }
-      #sidebar .navitem[aria-current="page"] { background: color-mix(in srgb, var(--rc, #8e8e93) 26%, var(--raise2)); }
+      #sidebar .navitem[aria-current="page"] { background: color-mix(in srgb, var(--rc, #8e8e93) 24%, var(--raise2)); }
       #sidebar .foot { margin-top: auto; padding: 16px 20px 0; display: flex; flex-direction: column; gap: 4px; }
       #sidebar .foot a, #sidebar .foot button { min-height: 36px; display: flex; align-items: center; color: var(--dim); font-size: 15px; text-decoration: none; }
       #sidebar .foot .danger { color: var(--danger); }
@@ -224,18 +293,19 @@
       .titlebtn { cursor: default; }
       #main { padding-top: 8px; }
       .covers { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+      .dock { margin-left: 16px; }
     }
 
-    /* Motion only answers an action: the card you just ticked, and the next issue arriving. */
+    /* Motion only answers an action: a tick, a swipe, the next issue arriving. */
+    .icard .face { transition: transform 0.2s ease-out; }
     @media (prefers-reduced-motion: no-preference) {
       .icard .cv, .cover img { transition: filter 0.25s; }
-      .pbar i { transition: background-color 0.25s; }
       .just .box { animation: tick 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
       .hero.enter { animation: arrive 0.32s ease-out; }
       @keyframes tick { from { transform: scale(0.6); } }
       @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
     }
-    @media (prefers-reduced-motion: reduce) { .titlebtn svg { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .titlebtn svg, .icard .face { transition: none; } }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -261,6 +331,9 @@
   <header class="topbar">
     <div id="nav-left"></div>
     <div id="account">
+      <a class="iconbtn" href="#search" aria-label="Search issues">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      </a>
       <!-- google-signin.js replaces this button with Google's own and keeps it in step with its display -->
       <button id="sign-in-btn" onclick="signIn()" style="display:none" class="navbtn">Sign in</button>
       <button id="user-info" class="iconbtn" style="display:none" data-action="account" aria-label="Account" aria-haspopup="menu">
@@ -272,6 +345,7 @@
     </div>
   </header>
   <main id="view" class="content" tabindex="-1"></main>
+  <div id="dock" class="dock" hidden></div>
 </div>
 
 <div id="overlay"></div>
@@ -279,15 +353,34 @@
 <script>
 // ---------- arcs ----------
 const ARC_COLORS = ['#7d93b2', '#e0283a', '#3b82f6', '#14b8c8', '#22c55e', '#8b5cf6', '#f97316', '#f43f5e', '#d946ef'];
+// One spoiler-free line per arc, shown at the top of its screen.
+const ARC_BLURBS = {
+  'S.H.I.E.L.D.': 'The secret history of S.H.I.E.L.D.: Da Vinci, Newton and Galileo guarding the world centuries before its heroes.',
+  'Secret Warriors': 'Nick Fury trains a hidden team of young heroes for a secret war against Hydra.',
+  'Fantastic Four & FF': 'Reed Richards sets out to solve everything, and the family grows into the Future Foundation.',
+  'Ultimate Universe': 'A separate Marvel universe: Thor\'s origin, Hawkeye\'s mission and the Ultimates stretched to breaking point.',
+  'Avengers World': 'Captain America and Iron Man build the biggest Avengers team yet, while the Illuminati meet in secret.',
+  'Infinity': 'The Avengers go to war in deep space while Thanos turns on an undefended Earth.',
+  'The Incursions': 'Earths keep colliding with other Earths, and the Illuminati are running out of good options.',
+  'Time Runs Out': 'Eight months later. The Avengers are divided and the final incursion is coming.',
+  'Secret Wars': 'The multiverse ends, and only the patchwork planet Battleworld remains.',
+};
 let DATA, TOTAL;
+const INDEX = {}; // issue id -> { arc, k, issue }
 
-// ---------- progress (same storage key and sync as before) ----------
+// ---------- progress ----------
+// state[id] is the time the issue was ticked (ms), or true for older ticks and "mark all read".
 const STATE_KEY = 'hickman-saga-v1';
 const VIEW_KEY = 'hickman-view';
+const FILTER_KEY = 'hickman-filter';
 let state = {};
 try { state = JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); } catch (e) {}
+let FILTER = { unread: false, optional: true };
+try { FILTER = { ...FILTER, ...JSON.parse(localStorage.getItem(FILTER_KEY) || '{}') }; } catch (e) {}
 let currentUser = null;
 let syncTimeout = null;
+let searchQuery = '';
+let pendingScrollId = null;
 
 // ---------- links into the Marvel Comics app ----------
 // iPadOS 13+ reports itself as a Mac, so also treat a touch-capable "Mac" as iOS.
@@ -342,6 +435,15 @@ const fmtDate = d => {
   const [y, m, day] = d.split('-').map(Number);
   return new Date(y, m - 1, day).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 };
+// "Read Dec 22" for a dated tick, "Read" for an undated one, "Mark read" otherwise.
+function readLabel(v) {
+  if (!v) return 'Mark read';
+  if (typeof v !== 'number') return 'Read';
+  const d = new Date(v);
+  const opts = { month: 'short', day: 'numeric' };
+  if (d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+  return 'Read ' + d.toLocaleDateString('en-US', opts);
+}
 // "Fantastic Four (1998) #605.1" -> series name, volume year, issue number.
 function parts(issue) {
   const m = issue.title.match(/^(.*?)\s*\((\d{4})\)\s*#(\S+)$/);
@@ -369,25 +471,43 @@ function onColor(hex) {
 }
 const arcRead = a => a.issues.filter(i => state[i.id]).length;
 const totalRead = () => DATA.arcs.reduce((s, a) => s + arcRead(a), 0);
+// "4 read this week. At this pace you finish the saga in about 11 months." Empty without dated ticks this week.
+function pace() {
+  const weekAgo = Date.now() - 7 * 864e5;
+  const recent = Object.entries(state).filter(([id, v]) => INDEX[id] && typeof v === 'number' && v >= weekAgo).length;
+  const left = TOTAL - totalRead();
+  if (!recent) return '';
+  if (!left) return `${recent} read this week.`;
+  const weeks = left / recent;
+  const span = weeks < 1.5 ? 'about a week' : weeks < 9 ? `about ${Math.round(weeks)} weeks`
+    : weeks < 78 ? `about ${Math.round(weeks / 4.345)} months` : `about ${Math.round(weeks / 52)} years`;
+  return `${recent} read this week. At this pace you finish the saga in ${span}.`;
+}
 const ICON = {
-  open: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  open: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   tick: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  arrow: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
   back: '<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>',
   next: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',
+  search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>',
+  dots: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
   cal: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   book: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
 };
 const ring = (a, i) => `<span class="ring" style="--rc:${ARC_COLORS[i]};--p:${a.issues.length ? arcRead(a) / a.issues.length * 100 : 0}"></span>`;
 const cover = (is, cls = '') => `<img ${cls ? `class="${cls}" ` : ''}src="${esc(is.cover)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+const arcVars = i => `--c:${ARC_COLORS[i]};--on-c:${onColor(ARC_COLORS[i])}`;
 function setArcColor(i) {
   const c = i == null ? '#8e8e93' : ARC_COLORS[i];
   document.documentElement.style.setProperty('--c', c);
   document.documentElement.style.setProperty('--on-c', onColor(c));
 }
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- routing: #next (home) or #arc-1 ... #arc-9 ----------
+// ---------- routing: #next (home), #arc-1 ... #arc-9, #search ----------
 function route() {
+  if (location.hash === '#search') return { view: 'search' };
   const m = location.hash.match(/^#arc-(\d)$/);
   const i = m ? Number(m[1]) - 1 : null;
   return i != null && DATA.arcs[i] ? { view: 'arc', arc: i } : { view: 'next' };
@@ -408,35 +528,39 @@ function linkAttrs(issue) {
 }
 
 // ---------- cards ----------
-function issueCard(is, k, total, showYear) {
-  const p = parts(is), label = esc(shortTitle(is.title));
-  return `<article class="icard${is.optional ? ' opt' : ''}" data-id="${esc(is.id)}">
-    <div class="ribbons"><span class="ribbon next">Up next</span>${is.optional ? '<span class="ribbon quiet">Optional</span>' : ''}</div>
-    <a class="top" ${linkAttrs(is)} aria-label="Open ${label} in Marvel Comics">
-      ${cover(is, 'cv')}
-      <div>
-        <div class="accent"></div>
-        <div class="series">${esc(p.name)}${showYear.has(p.name) && p.year ? ` <span class="yr">${p.year}</span>` : ''}</div>
-        ${p.num ? `<div class="num"><small>#</small>${esc(p.num)}</div>` : ''}
-        <div class="meta">${ICON.cal}<span>${esc(fmtDate(is.releaseDate))}</span></div>
-        ${is.note ? `<div class="note">${esc(is.note)}</div>` : ''}
+function issueCard(is, { showYear = new Set(), withArc = false } = {}) {
+  const p = parts(is), label = esc(shortTitle(is.title)), at = INDEX[is.id], total = DATA.arcs[at.arc].issues.length;
+  return `<article class="icard${is.optional ? ' opt' : ''}" data-id="${esc(is.id)}"${withArc ? ` style="${arcVars(at.arc)}"` : ''}>
+    <div class="under" aria-hidden="true">${ICON.tick}<span class="underlabel"></span></div>
+    <div class="face">
+      <div class="ribbons"><span class="ribbon next">Up next</span>${is.optional ? '<span class="ribbon quiet">Optional</span>' : ''}</div>
+      <a class="top" ${linkAttrs(is)} aria-label="Open ${label} in Marvel Comics">
+        ${cover(is, 'cv')}
+        <div>
+          <div class="accent"></div>
+          ${withArc ? `<div class="arcname">${esc(DATA.arcs[at.arc].name)}</div>` : ''}
+          <div class="series">${esc(p.name)}${showYear.has(p.name) && p.year ? ` <span class="yr">${p.year}</span>` : ''}</div>
+          ${p.num ? `<div class="num"><small>#</small>${esc(p.num)}</div>` : ''}
+          <div class="meta">${ICON.cal}<span>${esc(fmtDate(is.releaseDate))}</span></div>
+          ${is.note ? `<div class="note">${esc(is.note)}</div>` : ''}
+        </div>
+      </a>
+      <div class="bottom">
+        <button class="markbtn" data-action="toggle" data-id="${esc(is.id)}" aria-pressed="false" aria-label="Read: ${label}">
+          <span class="box">${ICON.tick}</span><span class="marklabel">Mark read</span></button>
+        <span class="grow"></span>
+        <span class="pos"><b>${at.k + 1}</b> of ${total}</span>
+        <a class="openbtn" ${linkAttrs(is)} tabindex="-1" aria-hidden="true">Open ${ICON.open}</a>
       </div>
-    </a>
-    <div class="bottom">
-      <button class="markbtn" data-action="toggle" data-id="${esc(is.id)}" aria-pressed="false" aria-label="Read: ${label}">
-        <span class="box">${ICON.tick}</span><span class="marklabel">Mark read</span></button>
-      <div class="pbar" style="--p:${(k + 1) / total * 100}%" role="img" aria-label="Issue ${k + 1} of ${total} in this arc"><i></i></div>
-      <span class="pos" aria-hidden="true"><b>${k + 1}</b>/${total}</span>
-      <a class="open" ${linkAttrs(is)} tabindex="-1" aria-hidden="true">${ICON.open}</a>
     </div></article>`;
 }
 
 function arcCard(a, i, readingArc) {
-  const done = arcRead(a), n = a.issues.length, c = ARC_COLORS[i];
+  const done = arcRead(a), n = a.issues.length;
   const unread = a.issues.filter(is => !state[is.id]);
   const stack = (unread.length ? unread : a.issues.slice(-3)).slice(0, 3);
   const status = done === n ? '<span class="ribbon quiet">Complete</span>' : i === readingArc ? '<span class="ribbon">Reading</span>' : '';
-  return `<a class="acard${status ? ' tagged' : ''}" href="#arc-${i + 1}" style="--c:${c};--on-c:${onColor(c)}" aria-label="${esc(a.name)}: ${done} of ${n} read">
+  return `<a class="acard${status ? ' tagged' : ''}" href="#arc-${i + 1}" style="${arcVars(i)}" aria-label="${esc(a.name)}: ${done} of ${n} read">
     <div class="ribbons">${status}</div>
     <div class="head">
       <div class="stack">${stack.map(is => cover(is)).join('')}</div>
@@ -457,8 +581,8 @@ function renderNext(animate) {
   const nx = nextUnread();
   let hero;
   if (nx) {
-    const a = DATA.arcs[nx.i], is = nx.issue, c = ARC_COLORS[nx.i], p = parts(is), label = esc(shortTitle(is.title));
-    hero = `<section class="hero${animate ? ' enter' : ''}" style="--c:${c};--on-c:${onColor(c)}">
+    const a = DATA.arcs[nx.i], is = nx.issue, p = parts(is), label = esc(shortTitle(is.title));
+    hero = `<section class="hero${animate ? ' enter' : ''}" style="${arcVars(nx.i)}">
       ${cover(is, 'glow')}
       <a class="feature" ${linkAttrs(is)} aria-label="Open ${label} in Marvel Comics">
         ${cover(is)}
@@ -468,7 +592,7 @@ function renderNext(animate) {
           <div class="meta">${ICON.cal}<span>${esc(fmtDate(is.releaseDate))}</span></div></div>
       </a>
       <div class="place"><div class="pbar" style="--p:${(nx.k + 1) / a.issues.length * 100}%"><i></i></div>
-        <span class="pos"><b>${nx.k + 1}</b>/${a.issues.length} in this arc</span></div>
+        <span class="pos"><b>${nx.k + 1}</b> of ${a.issues.length} in this arc</span></div>
       <div class="acts">
         <a class="btn primary" ${linkAttrs(is)}>${ICON.open} Read in Marvel Comics</a>
         <button class="btn tinted" data-action="toggle" data-id="${esc(is.id)}">${ICON.tick} Mark read</button>
@@ -476,9 +600,11 @@ function renderNext(animate) {
   } else {
     hero = `<section class="hero"><p class="done-note">You've read all ${TOTAL} issues. Everything lives.</p></section>`;
   }
+  const p = pace();
   $('#view').innerHTML = `
     <h1 class="large">Up next</h1>
-    <p class="sub">${totalRead()} of ${TOTAL} read</p>
+    <p class="sub">${totalRead()} of ${TOTAL} read${p ? '. ' + esc(p) : ''}</p>
+    <a class="searchlink" href="#search">${ICON.search} Search issues</a>
     ${hero}
     <p class="sectionlabel">Arcs</p>
     <div class="arcgrid">${DATA.arcs.map((a, i) => arcCard(a, i, nx?.i)).join('')}</div>`;
@@ -489,52 +615,146 @@ function renderArc(i) {
   setArcColor(i);
   const view = localStorage.getItem(VIEW_KEY) === 'covers' ? 'covers' : 'cards';
   const showYear = ambiguousSeries(a);
+  const hasOptional = a.issues.some(is => is.optional);
   $('#nav-left').innerHTML = `<a class="navbtn back" href="#next">${ICON.back} Up next</a>`;
-  const cards = a.issues.map((is, k) => issueCard(is, k, a.issues.length, showYear)).join('');
+  const cards = a.issues.map(is => issueCard(is, { showYear })).join('');
   const covers = a.issues.map(is => `<div class="cover" data-id="${esc(is.id)}">
       <a ${linkAttrs(is)} aria-label="Open ${esc(shortTitle(is.title))} in Marvel Comics">${cover(is)}</a>
       <button class="chk" data-action="toggle" data-id="${esc(is.id)}" aria-pressed="false" aria-label="Read: ${esc(shortTitle(is.title))}"><span class="box">${ICON.tick}</span></button>
       <div class="t">${esc(shortTitle(is.title))}</div><div class="d">${esc(fmtDate(is.releaseDate))}</div></div>`).join('');
   $('#view').innerHTML = `
-    <h1 class="large"><button class="titlebtn" data-action="arcmenu" aria-haspopup="menu" aria-expanded="false">${esc(a.name)}${ICON.down}</button></h1>
-    <p class="sub" id="arc-sub"></p>
-    <div class="pbar arcbar" id="arc-bar" style="height:6px;border-radius:3px"><i style="background:var(--c)"></i></div>
-    <div class="toolbar">
-      <div class="seg" role="group" aria-label="Show as">
-        <button data-action="view" data-view="cards" aria-pressed="${view === 'cards'}">Cards</button>
-        <button data-action="view" data-view="covers" aria-pressed="${view === 'covers'}">Covers</button>
+    <section class="banner">
+      <div class="bg" aria-hidden="true">${a.issues.slice(0, 5).map(is => cover(is)).join('')}</div>
+      <button class="iconbtn arcmore" data-action="arcoptions" aria-label="Arc options" aria-haspopup="menu" aria-expanded="false">${ICON.dots}</button>
+      <h1 class="large"><button class="titlebtn" data-action="arcmenu" aria-haspopup="menu" aria-expanded="false">${esc(a.name)}${ICON.down}</button></h1>
+      ${ARC_BLURBS[a.name] ? `<p class="blurb">${esc(ARC_BLURBS[a.name])}</p>` : ''}
+      <p class="sub" id="arc-sub"></p>
+      <div class="pbar" id="arc-bar"><i></i></div>
+      <p class="pace" id="arc-pace"></p>
+    </section>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Show">
+        <button data-action="filter" data-unread="false" aria-pressed="${!FILTER.unread}">All</button>
+        <button data-action="filter" data-unread="true" aria-pressed="${FILTER.unread}">Unread</button>
       </div>
-      <button class="textbtn" id="markall" data-action="markarc" data-arc="${i}"></button>
+      ${hasOptional ? `<button class="chip" data-action="optional" aria-pressed="${FILTER.optional}" title="Show optional issues">Optional</button>` : ''}
+      <button class="textbtn jump" id="jump" data-action="jump">Next unread ${ICON.arrow}</button>
     </div>
-    ${view === 'cards' ? `<div class="cards">${cards}</div>` : `<div class="covers">${covers}</div>`}
+    <div class="${view}" id="list">${view === 'cards' ? cards : covers}</div>
+    <p class="empty" id="empty" hidden>Nothing to show with these filters.</p>
     ${i + 1 < DATA.arcs.length ? `<p class="more"><a class="textbtn" href="#arc-${i + 2}">Next arc: ${esc(DATA.arcs[i + 1].name)}</a></p>` : ''}`;
-  syncArc(i);
+  applyFilter();
+  syncCards();
 }
 
-// Applies read state to an arc screen that is already on the page, without rebuilding it
+function renderSearch() {
+  setArcColor(null);
+  $('#nav-left').innerHTML = `<a class="navbtn back" href="#next">${ICON.back} Up next</a>`;
+  $('#view').innerHTML = `
+    <h1 class="large">Search</h1>
+    <label class="searchbox">${ICON.search}<input id="q" type="search" placeholder="Series or issue, like New Avengers 12" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search issues"></label>
+    <p class="sub" id="q-count"></p>
+    <div class="cards" id="list"></div>`;
+  const q = $('#q');
+  q.value = searchQuery;
+  q.addEventListener('input', () => { searchQuery = q.value; runSearch(); });
+  runSearch();
+  q.focus({ preventScroll: true });
+}
+
+// Words match the series or arc name; a number matches the issue number exactly ("new avengers 12").
+function runSearch() {
+  const words = searchQuery.toLowerCase().replace(/#/g, ' ').split(/\s+/).filter(Boolean);
+  const list = $('#list'), count = $('#q-count');
+  if (searchQuery.trim().length < 2) {
+    list.innerHTML = '';
+    count.textContent = 'Type a series name, an issue number, or both.';
+    return;
+  }
+  const hits = Object.values(INDEX).filter(({ issue, arc }) => {
+    const p = parts(issue), hay = (p.name + ' ' + DATA.arcs[arc].name).toLowerCase();
+    return words.every(w => /^[\d.]+$/.test(w) ? p.num === w : hay.includes(w));
+  }).sort((x, y) => x.arc - y.arc || x.k - y.k);
+  const shown = hits.slice(0, 40);
+  count.textContent = !hits.length ? 'No issues match that.'
+    : hits.length > shown.length ? `Showing the first ${shown.length} of ${hits.length} issues. Add a word to narrow it.`
+    : `${hits.length} ${hits.length === 1 ? 'issue' : 'issues'}`;
+  list.innerHTML = shown.map(h => issueCard(h.issue, { withArc: true })).join('');
+  syncCards();
+}
+
+// Hides cards the filters exclude. Runs when a screen is drawn or a filter changes, not on every
+// tick, so an issue you just ticked stays put until you change the filter or come back.
+function applyFilter() {
+  const list = $('#list');
+  if (!list || route().view !== 'arc') return;
+  let visible = 0;
+  list.querySelectorAll('[data-id]').forEach(el => {
+    if (!el.matches('.icard, .cover')) return;
+    const is = INDEX[el.dataset.id].issue;
+    el.hidden = (FILTER.unread && !!state[is.id]) || (!FILTER.optional && !!is.optional);
+    if (!el.hidden) visible++;
+  });
+  $('#empty').hidden = visible > 0;
+}
+
+// Applies read state to the cards already on the page, without rebuilding them
 // (so ticking an issue doesn't reload covers or move the page).
-function syncArc(i, justId) {
-  const a = DATA.arcs[i], done = arcRead(a), all = done === a.issues.length;
+function syncCards(justId) {
   const nextId = String(nextUnread()?.issue.id ?? '');
-  document.querySelectorAll('#view [data-id].icard, #view [data-id].cover').forEach(el => {
-    const id = el.dataset.id, r = !!state[id];
-    el.classList.toggle('read', r);
+  document.querySelectorAll('#view .icard[data-id], #view .cover[data-id]').forEach(el => {
+    const id = el.dataset.id, v = state[id];
+    el.classList.toggle('read', !!v);
     el.classList.toggle('is-next', id === nextId);
     el.classList.toggle('just', justId != null && id === String(justId));
-    el.querySelector('[data-action="toggle"]').setAttribute('aria-pressed', r);
+    el.querySelector('[data-action="toggle"]').setAttribute('aria-pressed', !!v);
     const label = el.querySelector('.marklabel');
-    if (label) label.textContent = r ? 'Read' : 'Mark read';
+    if (label) label.textContent = readLabel(v);
+    const under = el.querySelector('.underlabel');
+    if (under) under.textContent = v ? 'Mark unread' : 'Mark read';
   });
-  $('#arc-sub').textContent = `${done} of ${a.issues.length} read`;
-  $('#arc-bar').style.setProperty('--p', `${done / a.issues.length * 100}%`);
-  const mark = $('#markall');
-  mark.textContent = all ? 'Mark all unread' : 'Mark all read';
-  mark.dataset.read = String(!all);
+  const r = route();
+  if (r.view === 'arc') {
+    const a = DATA.arcs[r.arc], done = arcRead(a);
+    $('#arc-sub').textContent = `${done} of ${a.issues.length} read, ${years(a)}`;
+    $('#arc-bar').style.setProperty('--p', `${done / a.issues.length * 100}%`);
+    $('#arc-pace').textContent = pace();
+    $('#arc-pace').hidden = !$('#arc-pace').textContent;
+    $('#jump').hidden = done === a.issues.length;
+  }
+  renderDock(r);
+}
+
+// The next unread issue, docked at the bottom of arc and search screens.
+function renderDock(r) {
+  const dock = $('#dock'), nx = nextUnread();
+  if (!nx || r.view === 'next') { dock.hidden = true; return; }
+  dock.hidden = false;
+  dock.style.cssText = arcVars(nx.i);
+  dock.innerHTML = `<a class="where" href="#arc-${nx.i + 1}" data-action="goto" data-id="${esc(nx.issue.id)}" aria-label="Go to ${esc(shortTitle(nx.issue.title))}">
+      ${cover(nx.issue)}<span><small>Up next</small><b>${esc(shortTitle(nx.issue.title))}</b></span></a>
+    <a class="go" ${linkAttrs(nx.issue)} aria-label="Open ${esc(shortTitle(nx.issue.title))} in Marvel Comics">Open ${ICON.open}</a>`;
+}
+
+function scrollToCard(id) {
+  const el = document.querySelector(`#view [data-id="${CSS.escape(String(id))}"]`);
+  if (!el) return;
+  el.hidden = false;
+  el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
+  el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 1400);
+}
+function gotoIssue(id) {
+  const at = INDEX[id], r = route();
+  if (r.view === 'arc' && r.arc === at.arc) return scrollToCard(id);
+  pendingScrollId = id;
+  location.hash = `#arc-${at.arc + 1}`;
 }
 
 function renderSidebar(r) {
   $('#side-items').innerHTML = `
     <a class="navitem" href="#next" ${r.view === 'next' ? 'aria-current="page"' : ''}>${ICON.next}<span>Up next</span><span></span></a>
+    <a class="navitem" href="#search" ${r.view === 'search' ? 'aria-current="page"' : ''}>${ICON.search}<span>Search</span><span></span></a>
     <p class="label">Arcs</p>
     ${DATA.arcs.map((a, i) => `<a class="navitem" href="#arc-${i + 1}" style="--rc:${ARC_COLORS[i]}" ${r.view === 'arc' && r.arc === i ? 'aria-current="page"' : ''}>
       ${ring(a, i)}<span>${esc(a.name)}</span><span class="n">${arcRead(a)}/${a.issues.length}</span></a>`).join('')}`;
@@ -551,10 +771,13 @@ function render({ keepScroll = false, animate = false } = {}) {
   const y = window.scrollY;
   const r = route();
   closeOverlay();
-  r.view === 'arc' ? renderArc(r.arc) : renderNext(animate);
+  if (r.view === 'arc') renderArc(r.arc);
+  else if (r.view === 'search') renderSearch();
+  else renderNext(animate);
+  renderDock(r);
   renderSidebar(r);
   updateCounts();
-  document.title = (r.view === 'arc' ? DATA.arcs[r.arc].name : 'Up next') + ' — Secret Wars Saga reading list';
+  document.title = (r.view === 'arc' ? DATA.arcs[r.arc].name : r.view === 'search' ? 'Search' : 'Up next') + ' — Secret Wars Saga reading list';
   if (keepScroll) window.scrollTo(0, y);
 }
 
@@ -582,6 +805,13 @@ function arcMenu(opener) {
   openMenu(opener, DATA.arcs.map((a, i) => `<a class="item" role="menuitemradio" aria-checked="${i === cur}" href="#arc-${i + 1}">
     <span class="tick">${ICON.tick}</span><span>${esc(a.name)}</span><span class="n">${arcRead(a)}/${a.issues.length}</span>${ring(a, i)}</a>`).join(''));
 }
+function arcOptions(opener) {
+  const i = route().arc, a = DATA.arcs[i], all = arcRead(a) === a.issues.length;
+  const covers = localStorage.getItem(VIEW_KEY) === 'covers';
+  openMenu(opener, `
+    <button class="item simple" role="menuitem" data-action="view" data-view="${covers ? 'cards' : 'covers'}"><span>${covers ? 'Show as cards' : 'Show covers only'}</span></button>
+    <button class="item simple" role="menuitem" data-action="markarc" data-arc="${i}" data-read="${!all}"><span>${all ? 'Mark all unread' : 'Mark all read'}</span></button>`, true);
+}
 function accountMenu(opener) {
   const who = currentUser ? `<div class="info">Signed in as ${esc(currentUser.email || 'Google account')}</div>` : '';
   openMenu(opener, `${who}
@@ -607,20 +837,28 @@ function showFinale() {
 }
 
 // ---------- actions ----------
-function setRead(ids, value) {
-  ids.forEach(id => { if (value) state[id] = true; else delete state[id]; });
+// A single tick records when you read the issue. Marking a whole arc records no date,
+// since those weren't all read today (and would skew the reading pace).
+function setRead(ids, value, { dated = true } = {}) {
+  const now = Date.now();
+  ids.forEach(id => { if (value) state[id] = dated ? now : (state[id] || true); else delete state[id]; });
   save();
   const finished = value && totalRead() === TOTAL;
   const r = route();
-  if (r.view === 'arc') {
-    syncArc(r.arc, ids.length === 1 && value ? ids[0] : null);
+  if (r.view === 'next') {
+    render({ keepScroll: true, animate: true });
+  } else {
+    syncCards(ids.length === 1 && value ? ids[0] : null);
     renderSidebar(r);
     updateCounts();
-  } else {
-    render({ keepScroll: true, animate: true });
   }
   if (finished) setTimeout(showFinale, 400);
 }
+
+let suppressClickUntil = 0;
+document.addEventListener('click', e => {
+  if (Date.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); }
+}, true);
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-action]');
@@ -630,12 +868,25 @@ document.addEventListener('click', e => {
   }
   const act = el.dataset.action;
   if (act === 'toggle') setRead([el.dataset.id], !state[el.dataset.id]);
-  else if (act === 'markarc') setRead(DATA.arcs[+el.dataset.arc].issues.map(x => x.id), el.dataset.read === 'true');
+  else if (act === 'markarc') { closeOverlay(); setRead(DATA.arcs[+el.dataset.arc].issues.map(x => x.id), el.dataset.read === 'true', { dated: false }); applyFilter(); }
   else if (act === 'view') { localStorage.setItem(VIEW_KEY, el.dataset.view); render({ keepScroll: true }); }
+  else if (act === 'filter' || act === 'optional') {
+    if (act === 'filter') FILTER.unread = el.dataset.unread === 'true'; else FILTER.optional = !FILTER.optional;
+    localStorage.setItem(FILTER_KEY, JSON.stringify(FILTER));
+    document.querySelectorAll('[data-action="filter"]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.unread === 'true') === FILTER.unread)));
+    document.querySelector('[data-action="optional"]')?.setAttribute('aria-pressed', String(FILTER.optional));
+    applyFilter();
+  }
+  else if (act === 'jump') {
+    const a = DATA.arcs[route().arc], target = a.issues.find(is => !state[is.id] && (FILTER.optional || !is.optional)) || a.issues.find(is => !state[is.id]);
+    if (target) scrollToCard(target.id);
+  }
+  else if (act === 'goto') { e.preventDefault(); gotoIssue(el.dataset.id); }
   else if (act === 'arcmenu') {
     if (matchMedia('(min-width: 900px)').matches) return; // the sidebar lists the arcs there
     el.getAttribute('aria-expanded') === 'true' ? closeOverlay() : arcMenu(el);
   }
+  else if (act === 'arcoptions') arcOptions(el);
   else if (act === 'account' || act === 'more') accountMenu(el);
   else if (act === 'signout') { closeOverlay(); signOut(); }
   else if (act === 'reset') confirmReset();
@@ -651,9 +902,61 @@ document.addEventListener('keydown', e => {
   const at = items.indexOf(document.activeElement);
   items[(at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
 });
-window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); document.getElementById('view').focus({ preventScroll: true }); });
+window.addEventListener('hashchange', () => {
+  render();
+  if (pendingScrollId != null) { const id = pendingScrollId; pendingScrollId = null; requestAnimationFrame(() => scrollToCard(id)); }
+  else window.scrollTo(0, 0);
+  if (route().view !== 'search') document.getElementById('view').focus({ preventScroll: true });
+});
 
-// ---------- sync (unchanged behaviour) ----------
+// ---------- swipe a card to the right to tick or untick it ----------
+(() => {
+  const view = document.getElementById('view');
+  const ARM = 84, MAX = 150;
+  let s = null;
+  view.addEventListener('touchstart', e => {
+    const card = e.target.closest('.icard');
+    if (!card || e.touches.length !== 1) { s = null; return; }
+    s = { card, face: card.querySelector('.face'), x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, on: false };
+  }, { passive: true });
+  view.addEventListener('touchmove', e => {
+    if (!s) return;
+    const dx = e.touches[0].clientX - s.x, dy = e.touches[0].clientY - s.y;
+    if (!s.on) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { s = null; return; } // a scroll, not a swipe
+      if (dx < 14 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      s.on = true;
+      s.card.classList.add('swiping');
+      s.face.style.transition = 'none';
+    }
+    s.dx = Math.max(0, Math.min(dx, MAX));
+    s.face.style.transform = `translateX(${s.dx}px)`;
+    s.card.classList.toggle('armed', s.dx >= ARM);
+  }, { passive: true });
+  const end = () => {
+    if (!s) return;
+    const t = s; s = null;
+    if (!t.on) return;
+    t.face.style.transition = '';
+    t.face.style.transform = '';
+    suppressClickUntil = Date.now() + 400;
+    setTimeout(() => t.card.classList.remove('swiping', 'armed'), 220);
+    if (t.dx >= ARM) setRead([t.card.dataset.id], !state[t.card.dataset.id]);
+  };
+  view.addEventListener('touchend', end);
+  view.addEventListener('touchcancel', end);
+})();
+
+// ---------- sync ----------
+// Keeps the date of a tick when one side has it and the other only knows "read".
+function mergeState(local, remote) {
+  const out = { ...local };
+  for (const [id, b] of Object.entries(remote)) {
+    const a = local[id];
+    out[id] = typeof a === 'number' ? (typeof b === 'number' ? Math.min(a, b) : a) : b;
+  }
+  return out;
+}
 function save() {
   localStorage.setItem(STATE_KEY, JSON.stringify(state));
   syncToRemote();
@@ -669,7 +972,7 @@ async function signOut() {
 async function loadRemoteProgress(userId) {
   const { data } = await sb.from('progress').select('state').eq('user_id', userId).single();
   if (data?.state) {
-    state = { ...state, ...data.state };
+    state = mergeState(state, data.state);
     save();
     render({ keepScroll: true });
   }
@@ -704,12 +1007,16 @@ fetch('hickman-reading-list.json')
   .then(data => {
     DATA = data;
     TOTAL = DATA.arcs.reduce((s, a) => s + a.issues.length, 0);
+    DATA.arcs.forEach((a, arc) => a.issues.forEach((issue, k) => { INDEX[issue.id] = { arc, k, issue }; }));
     render();
   })
   .catch(err => {
     document.getElementById('view').innerHTML = `<p class="sub" style="margin-top:24px">The reading list didn't load (${esc(err.message || err)}). Check your connection and reload the page.</p>`;
   });
+
+// Offline support and Add to Home Screen (see sw.js). Only on https.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
-<script src="google-signin.js?v=3"></script>
+<script src="google-signin.js?v=4"></script>
 </body>
 </html>

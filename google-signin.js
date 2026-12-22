@@ -52,6 +52,10 @@ const GOOGLE_CLIENT_ID = '121487408290-sdlhnt6ab7rfjee0scerl6ca9qk9og0a.apps.goo
 
   async function setup() {
     if (!supabaseClient() || !window.google?.accounts?.id) return;
+    // Opened from the Home Screen, the page runs as its own app, where Google's popup may not
+    // be able to hand the sign-in back. Keep the plain button and its redirect flow there.
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+    const light = matchMedia('(prefers-color-scheme: light)').matches;
     rawNonce = crypto.randomUUID() + crypto.randomUUID();
     google.accounts.id.initialize({
       client_id: GOOGLE_CLIENT_ID,
@@ -72,7 +76,7 @@ const GOOGLE_CLIENT_ID = '121487408290-sdlhnt6ab7rfjee0scerl6ca9qk9og0a.apps.goo
       holder.style.alignItems = 'center';
       original.insertAdjacentElement('afterend', holder);
       google.accounts.id.renderButton(holder, {
-        type: 'standard', theme: 'filled_black', size, shape: 'pill',
+        type: 'standard', theme: light ? 'outline' : 'filled_black', size, shape: 'pill',
         text: 'signin', logo_alignment: 'left',
       });
       original.classList.add('gsi-replaced');

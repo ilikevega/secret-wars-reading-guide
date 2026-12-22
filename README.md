@@ -20,6 +20,20 @@ Sign in with Google to sync your progress across devices — your reading state 
 
 ---
 
+## Using it
+
+- **Up next** shows your next unread issue with one button to open it in the Marvel Comics app. On arc and search screens it stays docked at the bottom.
+- **Arcs** each have their own screen. Tap the arc's name to switch arcs on a phone; on iPad and desktop they sit in a sidebar.
+- **Issue cards** show the cover, series, issue number, release date and the issue's place in the arc. Tick the box, or swipe the card to the right, to mark it read. A tick remembers the date, which drives the "read this week" pace line. "Mark all read" (in the arc's ⋯ menu) records no dates.
+- **Filters** show all or only unread issues, hide optional ones, and jump to the next unread issue.
+- **Search** finds issues across all arcs by series name, issue number or both ("new avengers 12").
+- **Light and dark** follow the device setting.
+- **Add to Home Screen** (Safari: Share, then Add to Home Screen) installs it like an app. `sw.js` keeps the pages and the reading list available offline; covers are not stored, so offline you see only covers the browser already has.
+
+App icons are drawn by `tools/make_icons.py`.
+
+---
+
 ## Comic links
 
 Marvel Unlimited was replaced on November 16, 2026 by the **Marvel Comics** app, built and run by WEBTOON (iOS App Store id `6818062526`, Android package `com.webtoon.marvelcomics`). The new app uses its own issue IDs, so each issue in `hickman-reading-list.json` now has two:
