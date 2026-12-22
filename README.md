@@ -29,7 +29,8 @@ What each link opens:
 
 | Where | Link |
 |---|---|
-| Desktop | `https://www.marvelcomicsapp.com/issues/<mcId>` (the issue's web page) |
+| Mac | `marvelcomicsapp://issueHome?issueId=<mcId>`: opens the Mac app only (the browser may ask once). Without the app installed, nothing happens |
+| Windows, Linux | `https://www.marvelcomicsapp.com/issues/<mcId>` (the issue's web page; there is no app for these) |
 | iPhone, iPad, Android | `https://goto.marvelcomicsapp.com/w9za?af_dp=marvelcomicsapp://issueHome?issueId=<mcId>&...`, with the same web page as the fallback |
 | Issue with no `mcId` | `https://www.marvelcomicsapp.com/mu/issues/<id>`, which redirects to the right issue |
 

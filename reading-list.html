@@ -980,6 +980,8 @@ const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/i.test(navigator.userAgent);
 const isMobile = isIOS || isAndroid;
+// The Marvel Comics app also runs on Apple-silicon Macs and registers marvelcomicsapp://.
+const isMac = !isIOS && /Macintosh/.test(navigator.userAgent);
 
 // Links into the Marvel Comics app (WEBTOON, Nov 2026), which replaced Marvel Unlimited.
 // See README "Comic links" for where these formats come from.
@@ -989,6 +991,9 @@ const isMobile = isIOS || isAndroid;
 //   Phones:    the app's OneLink (goto.marvelcomicsapp.com/w9za), which the app claims as a
 //              universal link on iOS and a verified App Link on Android. Without the app installed,
 //              it falls back to the web page.
+//   Macs:      the app link itself, so the issue opens in the Mac app only (the browser may ask
+//              once to allow it). Without the app installed, clicking does nothing.
+//   Others:    the web page (there is no Marvel Comics app for Windows or Linux).
 const MC_WEB = 'https://www.marvelcomicsapp.com';
 const MC_ONELINK = 'https://goto.marvelcomicsapp.com/w9za';
 
@@ -998,8 +1003,9 @@ function comicLink(issue) {
     return { href: `${MC_WEB}/mu/issues/${issue.id}`, title: 'Open on Marvel Comics (web)', app: false };
   }
   const web = `${MC_WEB}/issues/${issue.mcId}`;
-  if (!isMobile) return { href: web, title: 'Open on Marvel Comics (web)', app: false };
   const appUrl = `marvelcomicsapp://issueHome?issueId=${issue.mcId}`;
+  if (isMac) return { href: appUrl, title: 'Open in the Marvel Comics app', app: true };
+  if (!isMobile) return { href: web, title: 'Open on Marvel Comics (web)', app: false };
   const p = new URLSearchParams({
     af_dp: appUrl,
     deep_link_value: appUrl,
