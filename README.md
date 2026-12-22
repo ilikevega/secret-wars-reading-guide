@@ -2,9 +2,11 @@
 
 An interactive digital reading guide and progress tracker for Jonathan Hickman's complete Secret Wars saga — 258 issues across nine story arcs, from S.H.I.E.L.D. (2010) to Secret Wars (2015).
 
-**Live site (original):** https://walterdlee.github.io/secret-wars-reading-guide/
+**Live site (this fork):** https://ilikevega.github.io/secret-wars-reading-guide/
 
-> **About this fork:** made for **macOS and iOS with the Marvel Comics app installed**. Marvel Unlimited was replaced by the Marvel Comics app in November 2026. In this fork, every cover link opens the issue straight in that app, on an iPhone or iPad and on an Apple-silicon Mac. On a Mac without the app, links do nothing. Android and Windows still work, as described under "Comic links", but they aren't the target. The fork also adds 10 tie-ins the original guide left out. Changes are on the `marvel-comics-app-links` branch.
+**Original site:** https://walterdlee.github.io/secret-wars-reading-guide/
+
+> **About this fork:** made for **macOS and iOS with the Marvel Comics app installed**. Marvel Unlimited was replaced by the Marvel Comics app in November 2026. In this fork, every cover link opens the issue straight in that app, on an iPhone or iPad and on an Apple-silicon Mac. On a Mac without the app, links do nothing. Android and Windows still work, as described under "Comic links", but they aren't the target. The fork also adds 10 tie-ins the original guide left out. Google sign-in isn't set up on the fork (it needs its own Supabase project), so the sign-in buttons are hidden and progress is saved in each browser.
 
 ---
 
